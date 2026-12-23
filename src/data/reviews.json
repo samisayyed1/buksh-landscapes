@@ -1,8 +1,9 @@
 {
-  "_note": "Add real Google reviews here (copied word for word, with the reviewer's first name as shown on Google). Set rating/count from the Google Business Profile. The section shows cards automatically once reviews exist.",
-  "rating": null,
-  "count": null,
-  "profileUrl": "https://www.google.com/maps/search/?api=1&query=Buksh%20Landscapes%20Ltd%20Edmonton",
-  "writeReviewUrl": "",
+  "_note": "Rating and count from the Google Business Profile (checked 23 Dec 2026). Update them now and then. To show review cards, paste reviews word for word into \"reviews\" as {\"name\", \"text\", \"when\", \"rating\"}; the section switches to cards automatically.",
+  "rating": 4.9,
+  "count": 73,
+  "profileUrl": "https://maps.app.goo.gl/MYq8mwvUiHsc3jEFA",
+  "writeReviewUrl": "https://www.google.com/search?q=Buksh+Landscapes+Ltd&ludocid=14327222918936304563#lrd=0x4ed200b1ba2ca8a9:0xc6d48555fd089bb3,3",
+  "themes": ["Great communication", "Competitive pricing", "Finished on time", "Budget-friendly", "Backyard transformations"],
   "reviews": []
 }

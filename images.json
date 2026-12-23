@@ -28,11 +28,14 @@
   "alt": "Drone view of a full front-yard build with concrete, sod and rock beds"
  },
  "modern-estate-lawn": {
-  "w": 1200,
-  "h": 900,
+  "w": 2560,
+  "h": 1920,
   "widths": [
    480,
-   960
+   960,
+   1440,
+   1920,
+   2560
   ],
   "cat": "builds",
   "alt": "Wide new lawn in front of a large modern home"
@@ -52,11 +55,13 @@
   "alt": "Side yard of a modern home with sod, boulders and young trees"
  },
  "night-lighting": {
-  "w": 1200,
-  "h": 900,
+  "w": 1920,
+  "h": 1094,
   "widths": [
    480,
-   960
+   960,
+   1440,
+   1920
   ],
   "cat": "lighting",
   "alt": "Landscape and soffit lighting at night along a row of spruce trees"
@@ -82,11 +87,14 @@
   "alt": "Acreage grading and tree planting from above"
  },
  "aerial-backyard-firepit": {
-  "w": 1024,
-  "h": 768,
+  "w": 2560,
+  "h": 1440,
   "widths": [
    480,
-   960
+   960,
+   1440,
+   1920,
+   2560
   ],
   "cat": "builds",
   "alt": "Aerial view of a new backyard with sod, play area and patio"
@@ -272,44 +280,51 @@
   "alt": "Curved turf, stamped concrete and rock beds along an iron fence"
  },
  "turf-curve-fence-2": {
-  "w": 1800,
-  "h": 1350,
+  "w": 2560,
+  "h": 1920,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920,
+   2560
   ],
   "cat": "turf",
   "alt": "Turf lawn and curved concrete path with new cedars"
  },
  "turf-stone-house": {
-  "w": 1800,
-  "h": 2400,
+  "w": 1920,
+  "h": 2560,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920
   ],
   "cat": "turf",
   "alt": "Turf and curb edging beside a stone-clad home"
  },
  "turf-front-curve": {
-  "w": 1800,
-  "h": 1200,
+  "w": 2560,
+  "h": 1708,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920,
+   2560
   ],
   "cat": "turf",
   "alt": "Front yard turf curve with rock and planting"
  },
  "patio-sunset": {
-  "w": 1260,
-  "h": 945,
+  "w": 1800,
+  "h": 1350,
   "widths": [
    480,
-   960
+   960,
+   1440,
+   1800
   ],
   "cat": "patios",
   "alt": "Grey paver patio and lawn at sunset backing onto green space"
@@ -365,12 +380,13 @@
   "alt": "Curving paver walkway leading to a fire pit"
  },
  "fire-pit-boulders": {
-  "w": 1800,
-  "h": 1199,
+  "w": 1920,
+  "h": 1280,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920
   ],
   "cat": "patios",
   "alt": "Boulder-ringed gravel fire pit with mulch beds and hydrangeas"
@@ -386,22 +402,27 @@
   "alt": "Long block retaining wall above fresh sod"
  },
  "steps-stone": {
-  "w": 1800,
-  "h": 1200,
+  "w": 2560,
+  "h": 1708,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920,
+   2560
   ],
   "cat": "walls",
   "alt": "Wide concrete block steps with lighting and rock beds"
  },
  "steps-lit": {
-  "w": 1260,
-  "h": 840,
+  "w": 2560,
+  "h": 1708,
   "widths": [
    480,
-   960
+   960,
+   1440,
+   1920,
+   2560
   ],
   "cat": "lighting",
   "alt": "Front steps with path lights and a red-leaf shrub"
@@ -418,12 +439,13 @@
   "alt": "Armour stone steps beside an iron gate"
  },
  "walkway-slab": {
-  "w": 1800,
-  "h": 2400,
+  "w": 1920,
+  "h": 2560,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920
   ],
   "cat": "patios",
   "alt": "Slab walkway with black edging between rock beds"
@@ -449,34 +471,39 @@
   "alt": "New concrete patio below a rear deck"
  },
  "rock-bed-boulder": {
-  "w": 1800,
-  "h": 1200,
+  "w": 2560,
+  "h": 1708,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920,
+   2560
   ],
   "cat": "builds",
   "alt": "Mulch bed with boulders, young tree and path lights"
  },
  "stepping-gravel": {
-  "w": 1800,
-  "h": 1350,
+  "w": 2560,
+  "h": 1920,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920,
+   2560
   ],
   "cat": "builds",
   "alt": "Stepping stones through black and grey rock beds"
  },
  "rock-path-front": {
-  "w": 1800,
-  "h": 2400,
+  "w": 1920,
+  "h": 2560,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920
   ],
   "cat": "builds",
   "alt": "Front entry stepping stones and planting"
@@ -533,44 +560,52 @@
   "alt": "Freshly laid sod rolls in a fenced backyard"
  },
  "sod-curve-walk": {
-  "w": 1800,
-  "h": 1350,
+  "w": 2560,
+  "h": 1920,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920,
+   2560
   ],
   "cat": "lawns",
   "alt": "Curving lawn beside a paver walk and garden"
  },
  "rock-garden-steps": {
-  "w": 1800,
-  "h": 1350,
+  "w": 2560,
+  "h": 1920,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920,
+   2560
   ],
   "cat": "walls",
   "alt": "Rock garden and steps on a sloped front yard"
  },
  "front-lawn-modern": {
-  "w": 1260,
-  "h": 840,
+  "w": 1920,
+  "h": 1440,
   "widths": [
    480,
-   960
+   960,
+   1440,
+   1920
   ],
   "cat": "lawns",
   "alt": "Striped front lawn with young trees at a modern home"
  },
  "front-lawn-new": {
-  "w": 1800,
-  "h": 1350,
+  "w": 2560,
+  "h": 1920,
   "widths": [
    480,
    960,
-   1600
+   1440,
+   1920,
+   2560
   ],
   "cat": "lawns",
   "alt": "New sod front lawn at a dark-sided home"
@@ -646,11 +681,12 @@
   "alt": "Bobcat clearing a commercial parking lot at night"
  },
  "snow-night-lot-2": {
-  "w": 1260,
-  "h": 945,
+  "w": 1440,
+  "h": 1082,
   "widths": [
    480,
-   960
+   960,
+   1440
   ],
   "cat": "commercial",
   "alt": "Night snow clearing in a retail parking lot"
@@ -762,5 +798,182 @@
   ],
   "cat": "none",
   "alt": "Turf lawn and curved concrete path with new cedars"
+ },
+ "pergola-path-night": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   640,
+   1280,
+   1920,
+   2560,
+   3200,
+   3840
+  ],
+  "cat": "lighting",
+  "alt": "Lit stepping-stone path under a row of timber pergola frames, beside a new horizontal cedar fence"
+ },
+ "pergola-path-night-portrait": {
+  "w": 1620,
+  "h": 2160,
+  "widths": [
+   640,
+   960,
+   1280,
+   1620
+  ],
+  "cat": "none",
+  "alt": "Lit stepping-stone path under a row of timber pergola frames, beside a new horizontal cedar fence"
+ },
+ "yard-night-aerial": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   640,
+   1280,
+   1920,
+   2560,
+   3200,
+   3840
+  ],
+  "cat": "builds",
+  "alt": "Drone view at dusk of a finished backyard: curved lawn, lit planting beds, a paver patio with inset lights and a composite deck"
+ },
+ "yard-night-aerial-portrait": {
+  "w": 1620,
+  "h": 2160,
+  "widths": [
+   640,
+   960,
+   1280,
+   1620
+  ],
+  "cat": "none",
+  "alt": "Drone view at dusk of a finished backyard: curved lawn, lit planting beds, a paver patio with inset lights and a composite deck"
+ },
+ "deck-patio-new": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   640,
+   1280,
+   1920,
+   2560,
+   3200,
+   3840
+  ],
+  "cat": "patios",
+  "alt": "Composite deck with wide steps down to a large slab paver patio, new sod and a cedar privacy fence"
+ },
+ "deck-patio-new-portrait": {
+  "w": 1620,
+  "h": 2160,
+  "widths": [
+   640,
+   960,
+   1280,
+   1620
+  ],
+  "cat": "none",
+  "alt": "Composite deck with wide steps down to a large slab paver patio, new sod and a cedar privacy fence"
+ },
+ "front-bed-arbour": {
+  "w": 3840,
+  "h": 2160,
+  "widths": [
+   640,
+   1280,
+   1920,
+   2560,
+   3200,
+   3840
+  ],
+  "cat": "lawns",
+  "alt": "Front planting bed with black rock, boulder and shrubs beside a timber arbour and cedar fence"
+ },
+ "front-bed-arbour-portrait": {
+  "w": 1620,
+  "h": 2160,
+  "widths": [
+   640,
+   960,
+   1280,
+   1620
+  ],
+  "cat": "none",
+  "alt": "Front planting bed with black rock, boulder and shrubs beside a timber arbour and cedar fence"
+ },
+ "driveway-trees-lit": {
+  "w": 2560,
+  "h": 1920,
+  "widths": [
+   480,
+   960,
+   1440,
+   1920,
+   2560
+  ],
+  "cat": "lighting",
+  "alt": "Long acreage driveway at night, lined with spruce and aspen uplit in warm white and blue"
+ },
+ "steps-lit-night": {
+  "w": 1920,
+  "h": 2560,
+  "widths": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "cat": "lighting",
+  "alt": "Slab steps and walkway at night with inset step lights and lit planting beds"
+ },
+ "grading-skidsteers": {
+  "w": 1800,
+  "h": 1350,
+  "widths": [
+   480,
+   960,
+   1440,
+   1800
+  ],
+  "cat": "commercial",
+  "alt": "Two Buksh skid steers grading and preparing a new-build lot"
+ },
+ "firepit-circle-close": {
+  "w": 1800,
+  "h": 1012,
+  "widths": [
+   480,
+   960,
+   1440,
+   1800
+  ],
+  "cat": "patios",
+  "alt": "Circular paver fire pit with a ring of boulder seating set in black rock, seen from above"
+ },
+ "driveway-trees-lit-portrait": {
+  "w": 1440,
+  "h": 1920,
+  "widths": [
+   640,
+   960,
+   1280,
+   1440
+  ],
+  "cat": "none",
+  "alt": "Long acreage driveway at night, lined with spruce and aspen uplit in warm white and blue"
+ },
+ "deck-patio-close": {
+  "w": 1866,
+  "h": 1400,
+  "widths": [
+   480,
+   960,
+   1440,
+   1866
+  ],
+  "cat": "none",
+  "alt": "Wide composite deck steps leading down to a new slab paver patio with a dark border, beside fresh sod and a cedar fence"
  }
 }

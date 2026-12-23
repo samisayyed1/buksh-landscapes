@@ -24,7 +24,7 @@ export const services = [
     ],
     included: ["Site visit, measurements and a written estimate", "Rough and final grading to your lot grading plan", "Patios, walkways, walls and steps", "Sod, artificial turf and putting greens", "Trees, shrubs, rock and mulch beds", "Landscape lighting and fire features", "Final walkthrough and care instructions"],
     bestFor: "New builds, full backyard renovations, acreages and commercial landscape plans.",
-    photos: ["aerial-modern-build", "aerial-backyard-firepit", "modern-estate-lawn", "aerial-front-walk", "estate-front", "aerial-acreage"],
+    photos: ["yard-night-aerial", "aerial-modern-build", "aerial-backyard-firepit", "modern-estate-lawn", "aerial-front-walk", "estate-front", "aerial-acreage"],
     steps: [
       ["Site visit", "We walk the yard with you, take measurements, check drainage and talk through how you want to use the space."],
       ["Plan and estimate", "You get a written estimate that spells out materials, scope and timing, with no surprises later."],
@@ -58,7 +58,7 @@ export const services = [
     ],
     included: ["Excavation to firm subgrade, sloped away from the house", "Geotextile fabric and a crushed base compacted in lifts", "Pavers, large-format slabs or natural flagstone", "Edge restraint and polymeric joint sand", "Matching walkways, steps and seat walls", "2-year workmanship coverage"],
     bestFor: "Backyard living space, walkways, hot tub pads and side yards.",
-    photos: ["patio-sunset", "walkway-slab", "paver-walk-curve", "aerial-patio-walk", "patio-flagstone", "patio-slab-rear"],
+    photos: ["deck-patio-close", "deck-patio-new", "patio-sunset", "walkway-slab", "paver-walk-curve", "aerial-patio-walk", "patio-flagstone", "patio-slab-rear"],
     steps: [
       ["Layout and dig", "We mark out the patio, then excavate to firm ground and slope the base so water runs away from your house."],
       ["Build the base", "Geotextile fabric goes down, then crushed gravel compacted in layers, the part that keeps it flat for years."],
@@ -128,7 +128,7 @@ export const services = [
     ],
     included: ["Rough grade for homebuilders and developers", "Final grade: topsoil placed and shaped to the approved plan", "Positive drainage away from the foundation", "Swales shaped to carry water off the lot", "Certification guaranteed", "Ready for sod or landscaping right after"],
     bestFor: "New builds that need final grade approval, acreages, and any yard where water pools near the house.",
-    photos: ["aerial-acreage", "aerial-sod-rect", "sod-install", "aerial-curved-lawn"],
+    photos: ["grading-skidsteers", "aerial-acreage", "aerial-sod-rect", "sod-install", "aerial-curved-lawn"],
     steps: [
       ["Review the plan", "We work from your approved Lot Grading Plan and check the existing elevations on site."],
       ["Shape the grade", "Material is placed and shaped so every surface slopes away from the house and into the swales."],
@@ -230,7 +230,7 @@ export const services = [
     ],
     included: ["River rock, crushed and decorative stone", "Wood mulch in black, brown or red", "Landscape fabric under beds", "Concrete curb or edging for a clean line", "Boulders and stepping stones through beds"],
     bestFor: "Front yards, side yards and anywhere you want less weeding.",
-    photos: ["rock-bed-boulder", "rock-path-front", "tree-rock-bed", "aerial-gravel-firepit", "front-yard-planting"],
+    photos: ["rock-bed-boulder", "front-bed-arbour", "rock-path-front", "tree-rock-bed", "aerial-gravel-firepit", "front-yard-planting"],
     steps: [
       ["Clear and shape", "Old material and weeds are removed and the bed is shaped to shed water."],
       ["Fabric", "Landscape fabric goes down to block weeds while letting water through."],
@@ -264,7 +264,7 @@ export const services = [
     ],
     included: ["Feature and shade trees", "Hedges and privacy rows", "Shrubs and perennials for beds", "Mulch rings and bed edging", "Care instructions for the first year", "1-year coverage on plant material"],
     bestFor: "New yards, privacy along fences, and beds that need structure.",
-    photos: ["tree-front", "front-yard-planting", "estate-front", "front-yard-sign", "lawn-dark-home"],
+    photos: ["front-bed-arbour", "tree-front", "front-yard-planting", "estate-front", "front-yard-sign", "lawn-dark-home"],
     steps: [
       ["Choose", "We pick species and sizes that suit the light, soil and space, and our winters."],
       ["Prepare", "Holes are dug wide, soil is amended, and drainage is checked."],
@@ -298,7 +298,7 @@ export const services = [
     ],
     included: ["Path and step lights", "Uplighting for trees and the house", "Accent lighting for walls and beds", "Low-voltage systems on timers", "Wiring buried and hidden during the build"],
     bestFor: "Front entries, long driveways, patios and feature trees.",
-    photos: ["steps-lit", "aerial-driveway-lit", "night-lighting"],
+    photos: ["pergola-path-night", "driveway-trees-lit", "steps-lit-night", "steps-lit", "yard-night-aerial", "aerial-driveway-lit", "night-lighting"],
     steps: [
       ["Plan the scene", "We decide what to light and how: paths, steps, walls, trees and the house."],
       ["Run the wiring", "Low-voltage cable is buried during the build so nothing shows."],
@@ -332,7 +332,7 @@ export const services = [
     ],
     included: ["Paver and block fire pits", "Gravel or paver surrounds", "Boulder and seat-wall seating", "Designed to tie into your patio and paths", "2-year workmanship coverage"],
     bestFor: "Backyards that want a gathering spot.",
-    photos: ["fire-pit-pavers", "aerial-firepit-circle", "aerial-gravel-firepit", "putting-green-firepit", "aerial-backyard-firepit"],
+    photos: ["fire-pit-pavers", "firepit-circle-close", "aerial-firepit-circle", "aerial-gravel-firepit", "putting-green-firepit", "aerial-backyard-firepit"],
     steps: [
       ["Pick the spot", "We place the fire pit at a safe distance from the house, fences and trees."],
       ["Base", "A compacted base keeps the ring and surround level for years."],
@@ -468,7 +468,7 @@ export const services = [
     ],
     included: ["Concrete breaking", "Post hole augering", "Excavation and backfilling", "Soil preparation", "Concrete preparation", "And plenty more: call and ask"],
     bestFor: "Contractors, homeowners and builders who need a machine and an operator.",
-    photos: ["skidsteer-fleet", "aerial-acreage", "sod-install"],
+    photos: ["grading-skidsteers", "skidsteer-fleet", "aerial-acreage", "sod-install"],
     steps: [
       ["Call us", "Tell us the job, the site and the access."],
       ["Quote", "We confirm the right machine and attachments and give you a price."],

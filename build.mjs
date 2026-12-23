@@ -83,8 +83,15 @@ function reviewsVars() {
   const body = reviews.reviews.length
     ? `<ul class="rev-list">${reviews.reviews.map((r, i) => `<li class="rev-card reveal" data-e="${(i % 3) * 30}">${stars(r.rating || 5)}<blockquote><p>${escH(r.text)}</p></blockquote><p class="rev-by"><b>${escH(r.name)}</b>${r.when ? `<span>${escH(r.when)}</span>` : ""}${G_LOGO}</p></li>`).join("")}</ul>
     <div class="rev-actions"><a class="btn btn-dark" href="${url}" target="_blank" rel="noopener">Read all reviews on Google <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="${write}" target="_blank" rel="noopener">Leave a review</a></div>`
+    : reviews.rating
+    ? `<div class="rev-score">
+      <div class="rev-score-main">${G_LOGO}<span class="rev-big">${Number(reviews.rating).toFixed(1)}</span><span class="rev-score-side">${stars(reviews.rating)}<small>Average from <b>${reviews.count}</b> Google reviews</small></span></div>
+      <div class="rev-score-copy"><p>Edmonton homeowners, builders and businesses rate us ${Number(reviews.rating).toFixed(1)} out of 5. Read what they say in their own words on our Google Business Profile.</p>${(reviews.themes || []).length ? `<p class="rev-themes-k">What clients mention most</p><ul class="rev-themes">${reviews.themes.map((t) => `<li>${escH(t)}</li>`).join("")}</ul>` : ""}
+      <div class="rev-actions"><a class="btn btn-dark" href="${url}" target="_blank" rel="noopener">Read all ${reviews.count} reviews <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="${write}" target="_blank" rel="noopener">Leave a review</a></div></div>
+    </div>`
     : `<div class="rev-empty">${G_LOGO}<p>Our clients' reviews live on our Google Business Profile. Have a read, and if we've built for you, we'd love to hear how it's holding up.</p><div class="rev-actions"><a class="btn btn-dark" href="${url}" target="_blank" rel="noopener">Read our Google reviews <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="${write}" target="_blank" rel="noopener">Leave a review</a></div></div>`;
-  return { reviewsBadge: badge, reviewsBody: body };
+  // the big rating panel already shows the score, so skip the small header badge there
+  return { reviewsBadge: reviews.rating && !reviews.reviews.length ? "" : badge, reviewsBody: body };
 }
 const REVIEWS = reviewsVars();
 
@@ -142,6 +149,7 @@ for (const { rel, meta, body } of pages) {
     year: String(new Date().getFullYear()),
     gallery: galleryItems(root),
     photoCount: String(Object.values(images).filter((m) => m.cat !== "none").length),
+    ...Object.fromEntries(["all", "patios", "turf", "walls", "builds", "lighting", "lawns", "commercial"].map((c) => [`gc_${c}`, String(Object.values(images).filter((m) => m.cat !== "none" && (c === "all" || m.cat === c)).length)])),
     preload: meta.hero
       ? (meta.heroMobile
           ? `<link rel="preload" as="image" media="(max-width: 699px)" imagesrcset="${images[meta.heroMobile].widths.map((w) => `${root}assets/img/${meta.heroMobile}-${w}.webp ${w}w`).join(", ")}" imagesizes="100vw" fetchpriority="high">\n<link rel="preload" as="image" media="(min-width: 700px)" imagesrcset="${images[meta.hero].widths.map((w) => `${root}assets/img/${meta.hero}-${w}.webp ${w}w`).join(", ")}" imagesizes="100vw" fetchpriority="high">`

@@ -26,7 +26,7 @@
 {{preload}}
 {{tracking}}
 <link rel="stylesheet" href="{{root}}assets/css/site.css?v={{cssV}}">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{var q=new URLSearchParams(location.search).get('palette');if(q!==null)sessionStorage.setItem('bk-palette',q);var pl=sessionStorage.getItem('bk-palette');if(pl)document.documentElement.dataset.palette=pl}catch(e){}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

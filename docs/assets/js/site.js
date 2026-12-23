@@ -212,27 +212,31 @@
     const steps = $$(".a-step", anatomy);
     const rows = $$(".spec li", anatomy);
     const N = steps.length;                         // 6 steps
-    const DROP = 24, GAP = 2;                       // % of the drawing's height
-    const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-    let last = -1, cur = 0, target = 0, raf = 0, prevT = 0, primed = false;
+    const DROP = 22, GAP = 2;                       // % of the drawing's height
+    // smootherstep: speed AND acceleration are zero at both ends, so each layer eases
+    // into motion and settles without a thump, at any scroll speed
+    const ease = (t) => t * t * t * (t * (6 * t - 15) + 10);
+    const easeOut = ease;
+    let last = -1, cur = 0, vel = 0, target = 0, raf = 0, prevT = 0, primed = false;
     const lastF = [];
     const draw = (s) => {
-      const gapf = s < N - 1 ? 1 : 1 - easeOut(clamp((s - (N - 1)) / 0.55));
+      const gapf = s < N - 1 ? 1 : 1 - easeOut(clamp((s - (N - 1)) / 0.6));
       layers.forEach((el, i) => {
-        const t = i ? clamp((s - i) / 0.85) : 1;   // drop starts with its step, lands at 85% of it
+        // each drop starts a little before its step and overlaps the next one, so the
+        // stack is always moving while you scroll instead of start-stop per step
+        const t = i ? clamp((s - i + 0.2) / 1.0) : 1;
         const off = 1 - ease(t);
         el.style.transform = `translate3d(0,${(-(off * DROP + gapf * i * GAP)).toFixed(3)}%,0)`;
-        el.style.opacity = i ? clamp(t / 0.07).toFixed(3) : "1";   // solid almost at once, like a real object
+        el.style.opacity = i ? clamp(t / 0.32).toFixed(3) : "1";
         const h = hovers[i - 1];
         if (h) {
-          const near = clamp(off * 30) * (1 - off) * 0.7, hang = gapf * 0.32 * (1 - off);
+          const near = clamp(off * 3) * (1 - off) * 0.9, hang = gapf * 0.32 * (1 - off);
           h.style.transform = `translate3d(0,${(-(gapf * (i - 1) * GAP)).toFixed(3)}%,0)`;
           h.style.opacity = Math.max(near, hang).toFixed(3);
         }
       });
-      if (slope) slope.style.opacity = (1 - clamp((s - 0.75) / 0.25)).toFixed(3);
-      const idx = Math.min(N - 1, Math.floor(s));
+      if (slope) slope.style.opacity = (1 - clamp((s - 0.7) / 0.35)).toFixed(3);
+      const idx = Math.min(N - 1, Math.floor(s + 0.08));
       if (idx !== last) {
         steps.forEach((st, i) => st.classList.toggle("is-on", i === idx));
         rows.forEach((r) => {
@@ -244,22 +248,30 @@
         last = idx;
       }
       rows.forEach((r, j) => {
-        const f = clamp(s - +r.dataset.layer).toFixed(2);
+        const f = clamp(s - +r.dataset.layer).toFixed(3);
         if (lastF[j] !== f) { r.style.setProperty("--f", f); lastF[j] = f; }
       });
     };
+    // Critically damped spring toward the scroll target. Unlike a plain lerp, velocity
+    // never jumps, so chunky mouse-wheel ticks and uneven touch events come out as one
+    // continuous glide (the feel of Apple's product pages).
+    const W = 11;                                   // stiffness (rad/s): ~0.35 s to settle
     const loop = (t) => {
-      const dt = prevT ? Math.min(64, t - prevT) : 16;
+      let dt = prevT ? Math.min(0.064, (t - prevT) / 1000) : 1 / 60;
       prevT = t;
-      cur += (target - cur) * (1 - Math.exp(-dt / 110));   // ~110 ms glide
-      if (Math.abs(target - cur) < 0.0008) cur = target;
+      while (dt > 0) {                              // small fixed substeps: stable at any fps
+        const h = Math.min(dt, 1 / 120);
+        const acc = -W * W * (cur - target) - 2 * W * vel;
+        vel += acc * h; cur += vel * h; dt -= h;
+      }
+      if (Math.abs(target - cur) < 0.0005 && Math.abs(vel) < 0.002) { cur = target; vel = 0; }
       draw(cur);
-      raf = cur === target ? 0 : requestAnimationFrame(loop);
+      raf = cur === target && !vel ? 0 : requestAnimationFrame(loop);
       if (!raf) prevT = 0;
     };
     sceneHandlers.anatomy = (el, p) => {
-      target = clamp(p * 1.08, 0, 1) * (N - 0.001);
-      if (!primed) { primed = true; cur = target; draw(cur); return; }   // arriving mid-scene: no fly-in
+      target = clamp(p * 1.06, 0, 1) * (N - 0.001);
+      if (!primed) { primed = true; cur = target; vel = 0; draw(cur); return; }   // arriving mid-scene: no fly-in
       if (!raf) raf = requestAnimationFrame(loop);
     };
     draw(reduce ? N - 0.001 : 0);
@@ -422,6 +434,26 @@
       const go = () => setTimeout(load, 1800);
       if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
     }
+  }
+
+  /* ---------------- Colour-scheme preview (owner review only) ----------------
+     Opening any page with ?palette=… shows a small switcher so the owner can compare
+     colour schemes on the real site. Regular visitors never see it. */
+  if (document.documentElement.hasAttribute("data-palette")) {
+    const opts = [["", "Spruce & gold (current)"], ["charcoal", "Charcoal & gold"], ["copper", "Spruce & copper"], ["slate", "Slate & lime"]];
+    const box = document.createElement("div");
+    box.className = "pal-pick"; box.setAttribute("role", "group"); box.setAttribute("aria-label", "Colour scheme preview");
+    box.innerHTML = `<span>Colour preview</span>` + opts.map(([k, n]) => `<button type="button" data-k="${k}" title="${n}" aria-label="${n}"><i class="pal-sw pal-${k || "spruce"}"></i></button>`).join("") + `<b></b>`;
+    const label = box.querySelector("b");
+    const set = (k) => {
+      document.documentElement.dataset.palette = k;
+      try { sessionStorage.setItem("bk-palette", k); } catch (e) {}
+      box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === k)));
+      label.textContent = opts.find((o) => o[0] === k)[1];
+    };
+    box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) set(b.dataset.k); });
+    document.body.appendChild(box);
+    set(document.documentElement.dataset.palette || "");
   }
 
   /* ---------------- Quote form (3 steps) ---------------- */
