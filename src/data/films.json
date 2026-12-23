@@ -1,0 +1,9 @@
+{
+  "_note": "Drone films supplied by the owner (Dec 2026), sound removed. <id>.mp4 / <id>-m.mp4 are the short clips (wide / phone crop), <id>-full.mp4 is the whole film. Posters are film-<id> and film-<id>-portrait in images.json.",
+  "uploadDate": "2026-12-23",
+  "films": [
+    { "id": "backyard", "tab": "Backyard", "title": "A backyard for the whole family", "text": "Fresh sod, a turf play area, timber seating and a paver fire pit patio.", "length": "0:16", "iso": "PT16S" },
+    { "id": "frontyard", "tab": "Front & back", "title": "Modern home, front to back", "text": "Sod, boulder beds and planting wrapped around a diamond-pattern driveway.", "length": "0:44", "iso": "PT44S" },
+    { "id": "acreage", "tab": "Acreage lights", "title": "Acreage lighting at dusk", "text": "Spruce trees lit one by one along a long private driveway.", "length": "0:46", "iso": "PT46S" }
+  ]
+}

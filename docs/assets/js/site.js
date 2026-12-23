@@ -436,6 +436,73 @@
     }
   }
 
+  /* ---------------- Drone films ----------------
+     Homepage stage: one short silent clip per project, played in turn. A clip is only
+     downloaded shortly before it is needed, and nothing plays off-screen, in a background
+     tab, with reduced motion or with data saver on (the still photo shows instead). */
+  const stage = $("[data-films]");
+  if (stage) {
+    const layers = $$("[data-film-layer]", stage), infos = $$("[data-film-info]", stage), tabs = $$("[data-film-tab]", stage);
+    const bars = tabs.map((t) => $(".film-bar b", t)), vids = layers.map((l) => $("video", l));
+    const toggle = $("[data-film-toggle]", stage);
+    const phone = matchMedia("(max-width: 699px)").matches;
+    const saver = !!(navigator.connection && navigator.connection.saveData);
+    let cur = 0, wanted = !reduce && !saver, inView = false, raf = 0;
+    const load = (i) => { const v = vids[i]; if (!v.src) { v.src = phone ? layers[i].dataset.srcM : layers[i].dataset.src; v.preload = "auto"; v.load(); } return v; };
+    const paint = () => {
+      const v = vids[cur], p = v.duration ? v.currentTime / v.duration : 0;
+      bars[cur].style.transform = `scaleX(${p.toFixed(4)})`;
+      if (p > 0.45 && wanted) load((cur + 1) % vids.length);
+      raf = v.paused ? 0 : requestAnimationFrame(paint);
+    };
+    const ui = () => { toggle.classList.toggle("is-paused", !wanted); toggle.setAttribute("aria-label", wanted ? "Pause clips" : "Play clips"); };
+    const sync = () => {
+      const v = vids[cur];
+      if (wanted && inView && !document.hidden && !document.querySelector("dialog[open]")) {
+        load(cur);
+        const pr = v.play();
+        // autoplay refused (e.g. iPhone Low Power Mode): keep the still and offer the play button
+        if (pr) pr.catch((e) => { if (e.name === "NotAllowedError") { wanted = false; ui(); } });
+      } else v.pause();
+    };
+    const show = (i) => {
+      const old = cur;
+      cur = i;
+      if (vids[i].src) vids[i].currentTime = 0;
+      layers.forEach((l, k) => l.classList.toggle("is-on", k === i));
+      infos.forEach((f, k) => { f.classList.toggle("is-on", k === i); f.toggleAttribute("inert", k !== i); });
+      tabs.forEach((t, k) => t.setAttribute("aria-pressed", String(k === i)));
+      bars.forEach((b, k) => { if (k !== i || !wanted) b.style.transform = "scaleX(0)"; });
+      if (old !== i) setTimeout(() => { if (cur !== old) vids[old].pause(); }, 700);   // let it run through the dissolve
+      sync();
+    };
+    vids.forEach((v, i) => {
+      v.addEventListener("playing", () => { layers[i].classList.add("has-video"); if (i === cur && !raf) raf = requestAnimationFrame(paint); });
+      v.addEventListener("ended", () => { if (i === cur) show((i + 1) % vids.length); });
+    });
+    tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+    toggle.hidden = false; ui();
+    toggle.addEventListener("click", () => { wanted = !wanted; ui(); sync(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe($(".films-screen", stage));
+    document.addEventListener("visibilitychange", sync);
+    addEventListener("film-box", sync);
+  }
+  // full film in a native dialog (focus trap + Esc for free); the link itself works without JS
+  const box = $("[data-film-box]");
+  if (box && box.showModal) {
+    const v = $("video", box), cap = $("figcaption", box);
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a[data-film]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      cap.textContent = a.dataset.film; v.src = a.href;
+      box.showModal(); document.body.style.overflow = "hidden"; dispatchEvent(new Event("film-box"));
+      const pr = v.play(); if (pr) pr.catch(() => {});
+    });
+    box.addEventListener("close", () => { v.pause(); v.removeAttribute("src"); v.load(); document.body.style.overflow = ""; dispatchEvent(new Event("film-box")); });
+    box.addEventListener("click", (e) => { if (e.target === box || e.target.closest("[data-film-close]")) box.close(); });
+  }
+
   /* ---------------- Colour-scheme preview (owner review only) ----------------
      Opening any page with ?palette=… shows a small switcher so the owner can compare
      colour schemes on the real site. Regular visitors never see it. */

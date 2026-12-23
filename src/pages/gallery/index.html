@@ -12,7 +12,17 @@
     <p class="lede">{{photoCount}} photos of our own projects across Edmonton and area. Pick a category, then tap any photo to see it full size.</p>
   </div>
 </section>
-<section class="section" aria-label="Photo gallery">
+<section class="section g-films" aria-labelledby="g-films-h">
+  <div class="wrap">
+    <h2 class="h2 g-films-h" id="g-films-h">Films</h2>
+    <div class="film-cards">
+{{filmCards}}
+    </div>
+    <h2 class="h2 g-films-h" id="g-photos-h">Photos</h2>
+  </div>
+</section>
+
+<section class="section g-photos" aria-labelledby="g-photos-h">
   <div class="wrap">
     <div class="g-filters g-sticky" role="group" aria-label="Filter photos">
       <button type="button" data-filter="all" aria-pressed="true">All <small>{{gc_all}}</small></button>

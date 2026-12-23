@@ -40,3 +40,10 @@ Add `?palette=charcoal`, `?palette=copper` or `?palette=slate` to any URL to pre
 ## Motion
 
 Scroll-linked 3D (depth-zoom hero, pinned exploded patio cross-section, curved photo wall, 3D card rise, perspective text) runs from one passive scroll listener + one `requestAnimationFrame`, writing CSS custom properties only for on-screen elements. The patio cross-section follows scroll through a critically damped spring with smootherstep easing and overlapping layer drops, so wheel ticks and uneven touch events come out as one continuous glide. Rotations are capped at roughly 15° and zoom deltas at roughly 0.2. `prefers-reduced-motion` turns all of it off. On phones the photo wall becomes a native swipe carousel.
+
+## Drone films
+
+- Text and lengths: `src/data/films.json`. Files: `src/assets/video/<id>.mp4` (short wide clip), `<id>-m.mp4` (short phone crop, 4:5) and `<id>-full.mp4` (the film opened by "Watch the film"). Stills: `film-<id>` and `film-<id>-portrait` in `images.json`.
+- `{{> films}}` is the homepage section, `{{film <id>}}` is a single card, `{{filmCards}}` is all three. A service page gets a card by adding `film: "<id>"` in `src/data/services.mjs`.
+- All films are silent. The originals carry music we have no licence record for.
+- Shots showing a client's house number, licence plate, street sign or a neighbour were cropped or cut. Keep it that way when adding footage.

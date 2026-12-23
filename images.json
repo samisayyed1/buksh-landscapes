@@ -975,5 +975,68 @@
   ],
   "cat": "none",
   "alt": "Wide composite deck steps leading down to a new slab paver patio with a dark border, beside fresh sod and a cedar fence"
+ },
+ "film-backyard": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "cat": "none",
+  "alt": "Drone view of a finished Edmonton backyard with sod, artificial turf play area, timber seating and a paver fire pit patio"
+ },
+ "film-backyard-portrait": {
+  "w": 864,
+  "h": 1080,
+  "widths": [
+   480,
+   864
+  ],
+  "cat": "none",
+  "alt": "Drone view of a finished Edmonton backyard with sod, artificial turf play area, timber seating and a paver fire pit patio"
+ },
+ "film-frontyard": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "cat": "none",
+  "alt": "Drone view of a modern home with a diamond-pattern concrete driveway, sod and mulch planting beds"
+ },
+ "film-frontyard-portrait": {
+  "w": 864,
+  "h": 1080,
+  "widths": [
+   480,
+   864
+  ],
+  "cat": "none",
+  "alt": "Drone view of a modern home with a diamond-pattern concrete driveway, sod and mulch planting beds"
+ },
+ "film-acreage": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   640,
+   1280,
+   1920
+  ],
+  "cat": "none",
+  "alt": "Drone view down a long acreage driveway lined with spruce trees at dusk"
+ },
+ "film-acreage-portrait": {
+  "w": 864,
+  "h": 1080,
+  "widths": [
+   480,
+   864
+  ],
+  "cat": "none",
+  "alt": "Drone view down a long acreage driveway lined with spruce trees at dusk"
  }
 }

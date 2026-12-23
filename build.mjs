@@ -64,6 +64,7 @@ function render(tpl, vars, root) {
     return partials[n];
   });
   out = out.replace(/\{\{img ([^}]*)\}\}/g, (_, a) => img(a, root));
+  out = out.replace(/\{\{film ([\w-]+)\}\}/g, (_, id) => filmCard(id, root, "(min-width: 1360px) 1280px, 100vw") + filmSchema([id]));
   out = out.replace(/\{\{srcset ([\w-]+)\}\}/g, (_, n) => images[n].widths.map((w) => `${root}assets/img/${n}-${w}.webp ${w}w`).join(", "));
   out = out.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
   return out;
@@ -86,7 +87,7 @@ function reviewsVars() {
     : reviews.rating
     ? `<div class="rev-score">
       <div class="rev-score-main">${G_LOGO}<span class="rev-big">${Number(reviews.rating).toFixed(1)}</span><span class="rev-score-side">${stars(reviews.rating)}<small>Average from <b>${reviews.count}</b> Google reviews</small></span></div>
-      <div class="rev-score-copy"><p>Edmonton homeowners, builders and businesses rate us ${Number(reviews.rating).toFixed(1)} out of 5. Read what they say in their own words on our Google Business Profile.</p>${(reviews.themes || []).length ? `<p class="rev-themes-k">What clients mention most</p><ul class="rev-themes">${reviews.themes.map((t) => `<li>${escH(t)}</li>`).join("")}</ul>` : ""}
+      <div class="rev-score-copy"><p>Our clients rate us ${Number(reviews.rating).toFixed(1)} out of 5 on Google. Read what they say in their own words on our Business Profile.</p>${(reviews.themes || []).length ? `<p class="rev-themes-k">Mentioned in our Google reviews</p><ul class="rev-themes">${reviews.themes.map((t) => `<li>${escH(t)}</li>`).join("")}</ul>` : ""}
       <div class="rev-actions"><a class="btn btn-dark" href="${url}" target="_blank" rel="noopener">Read all ${reviews.count} reviews <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="${write}" target="_blank" rel="noopener">Leave a review</a></div></div>
     </div>`
     : `<div class="rev-empty">${G_LOGO}<p>Our clients' reviews live on our Google Business Profile. Have a read, and if we've built for you, we'd love to hear how it's holding up.</p><div class="rev-actions"><a class="btn btn-dark" href="${url}" target="_blank" rel="noopener">Read our Google reviews <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="${write}" target="_blank" rel="noopener">Leave a review</a></div></div>`;
@@ -101,6 +102,39 @@ function serviceCards(group, root) {
 function navServices(root) {
   const col = (g) => services.filter((s) => s.group === g).map((s) => `<li><a href="${root}services/${s.slug}/">${s.name}</a></li>`).join("");
   return { navRes: col("residential"), navCom: col("commercial") };
+}
+
+/* Drone films: the homepage stage (short looping clips) and single cards that open the full film. */
+const FILMS = JSON.parse(readFileSync(join(SRC, "data", "films.json"), "utf8"));
+const ico = (n) => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+function filmSchema(ids) {
+  const list = FILMS.films.filter((f) => ids.includes(f.id)).map((f) => ({
+    "@type": "VideoObject", name: `${f.title} | Buksh Landscapes`, description: f.text, uploadDate: FILMS.uploadDate, duration: f.iso,
+    thumbnailUrl: `${SITE.url}assets/img/film-${f.id}-1280.webp`, contentUrl: `${SITE.url}assets/video/${f.id}-full.mp4`,
+  }));
+  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": list })}</script>`;
+}
+function filmStage(root) {
+  const v = `${root}assets/video/`;
+  const layers = FILMS.films.map((f, i) => `<div class="film${i ? "" : " is-on"}" data-film-layer data-src="${v}${f.id}.mp4" data-src-m="${v}${f.id}-m.mp4"><picture><source media="(max-width: 699px)" srcset="${images[`film-${f.id}-portrait`].widths.map((w) => `${root}assets/img/film-${f.id}-portrait-${w}.webp ${w}w`).join(", ")}" sizes="100vw">${img(`name="film-${f.id}" sizes="(min-width: 1360px) 1280px, 100vw"`, root)}</picture><video muted playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"></video></div>`).join("\n");
+  const info = FILMS.films.map((f, i) => `<div class="film-info${i ? "" : " is-on"}" data-film-info${i ? " inert" : ""}><h3>${escH(f.title)}</h3><p>${escH(f.text)}</p><a class="btn btn-gold film-watch" href="${v}${f.id}-full.mp4" data-film="${escH(f.title)}">${ico("play")} Watch the film <span class="film-len">${f.length}</span></a></div>`).join("\n");
+  const tabs = FILMS.films.map((f, i) => `<button type="button" data-film-tab aria-pressed="${i ? "false" : "true"}"><span>${escH(f.tab)}</span><i class="film-bar"><b></b></i></button>`).join("");
+  return `<div class="films-stage" data-films>
+<div class="films-screen">
+${layers}
+<button class="film-toggle" type="button" data-film-toggle aria-label="Pause clips" hidden>${ico("pause")}${ico("play")}</button>
+</div>
+<div class="film-infos">
+${info}
+</div>
+<div class="film-tabs" role="group" aria-label="Choose a project film">${tabs}</div>
+</div>
+${filmSchema(FILMS.films.map((f) => f.id))}`;
+}
+function filmCard(id, root, sizes) {
+  const f = FILMS.films.find((x) => x.id === id);
+  if (!f) throw new Error(`Unknown film: ${id}`);
+  return `<a class="film-card" href="${root}assets/video/${f.id}-full.mp4" data-film="${escH(f.title)}">${img(`name="film-${f.id}" sizes="${sizes}"`, root)}<span class="film-play">${ico("play")}</span><span class="film-card-b"><b>${escH(f.title)}</b><small>Drone film · ${f.length}</small></span></a>`;
 }
 
 function galleryItems(root) {
@@ -156,6 +190,8 @@ for (const { rel, meta, body } of pages) {
           : `<link rel="preload" as="image" imagesrcset="${images[meta.hero].widths.map((w) => `${root}assets/img/${meta.hero}-${w}.webp ${w}w`).join(", ")}" imagesizes="100vw" fetchpriority="high">`)
       : "",
     ...REVIEWS,
+    filmStage: filmStage(root),
+    filmCards: FILMS.films.map((f) => filmCard(f.id, root, "(min-width: 900px) 33vw, 100vw")).join("\n") + filmSchema(FILMS.films.map((f) => f.id)),
     ...navServices(root),
     svcRes: serviceCards("residential", root),
     svcCom: serviceCards("commercial", root),
@@ -215,6 +251,7 @@ ${rules.join("\n")}
   ExpiresByType text/css "access plus 1 year"
   ExpiresByType application/javascript "access plus 1 year"
   ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"

@@ -75,6 +75,7 @@ export function serviceBody(s, images, siteUrl) {
     <ul class="sv-photos sv-n${Math.min(s.photos.length, 5)}">
 ${photos}
     </ul>
+    ${s.film ? `<div class="sv-film">{{film ${s.film}}}</div>` : ""}
   </div>
 </section>
 

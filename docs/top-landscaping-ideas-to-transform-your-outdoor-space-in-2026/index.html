@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap">
 <link rel="preload" as="image" imagesrcset="../assets/img/putting-green-firepit-480.webp 480w, ../assets/img/putting-green-firepit-960.webp 960w" imagesizes="100vw" fetchpriority="high">
 
-<link rel="stylesheet" href="../assets/css/site.css?v=a958e661ac">
+<link rel="stylesheet" href="../assets/css/site.css?v=3da9942cee">
 <script>document.documentElement.classList.add('js');try{var q=new URLSearchParams(location.search).get('palette');if(q!==null)sessionStorage.setItem('bk-palette',q);var pl=sessionStorage.getItem('bk-palette');if(pl)document.documentElement.dataset.palette=pl}catch(e){}</script>
 <script type="application/ld+json">
 {
@@ -68,6 +68,8 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" stroke-width="3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></symbol>
@@ -295,6 +297,11 @@
   <button class="lb-nav lb-next" type="button" data-lb-next><svg class="i"><use href="#i-arrow"/></svg><span class="sr">Next photo</span></button>
 </div>
 
-<script src="../assets/js/site.js?v=c06d6b7562" defer></script>
+<dialog class="film-box" data-film-box aria-label="Project film">
+  <button class="lb-close" type="button" data-film-close><svg class="i"><use href="#i-x"/></svg><span class="sr">Close film</span></button>
+  <figure><video controls playsinline muted preload="none"></video><figcaption></figcaption></figure>
+</dialog>
+
+<script src="../assets/js/site.js?v=8505b85d9e" defer></script>
 </body>
 </html>
