@@ -233,9 +233,11 @@ DirectoryIndex index.html
 ErrorDocument 404 /404.html
 
 RewriteEngine On
-# Uncomment once the SSL certificate is active (cPanel > SSL/TLS Status):
-# RewriteCond %{HTTPS} off
-# RewriteRule ^ https://bukshlandscapes.com%{REQUEST_URI} [R=301,L,NE]
+# Certificate renewal checks must stay reachable as they are
+RewriteRule ^\\.well-known/ - [L]
+# Always https (certificate active since 2026-12-25)
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://bukshlandscapes.com%{REQUEST_URI} [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
 RewriteRule ^ %{REQUEST_SCHEME}://%1%{REQUEST_URI} [R=301,L,NE]
 
