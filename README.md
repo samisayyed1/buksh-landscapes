@@ -17,7 +17,7 @@ cd docs && python3 -m http.server 8765   # preview at http://localhost:8765
 ## Before going live on bukshlandscapes.com
 
 1. **Host on Netlify or Cloudflare Pages, not GitHub Pages.** The build writes `docs/_redirects` (from `redirects.txt`) with 301 redirects for every old WordPress URL that no longer exists. GitHub Pages ignores that file; Netlify and Cloudflare Pages honour it. Publish directory: `docs`. Build command: `SITE_URL=https://bukshlandscapes.com/ INDEXABLE=true node build.mjs`.
-2. **URLs are preserved.** All 14 service pages, `/about-us/`, `/contact-us/`, `/gallery/`, `/faq/`, `/reviews/`, `/watering-info/`, `/privacy-policy/`, `/terms-conditions/`, `/blog/` and all 14 blog posts keep their exact old addresses. Everything else from the old sitemaps is in `redirects.txt`.
+2. **URLs are preserved.** All 14 original service pages (Decks & fences is new), `/about-us/`, `/contact-us/`, `/gallery/`, `/faq/`, `/reviews/`, `/watering-info/`, `/privacy-policy/`, `/terms-conditions/`, `/blog/` and all 14 blog posts keep their exact old addresses. Everything else from the old sitemaps is in `redirects.txt`.
 3. **Tracking.** The production build (`INDEXABLE=true`) adds the existing Google Analytics 4 (`G-EZW6T2ZCXV`), Tag Manager (`GTM-MNJZSM84`) and Search Console verification tag, exactly as the old site loads them. Preview builds leave them out. After launch, submit `https://bukshlandscapes.com/sitemap.xml` in Search Console.
 4. **Quote form delivery + photo uploads.** By default the form opens the visitor's email app pre-filled (photos must be attached by hand). Set `FORM_ENDPOINT` at the top of `src/assets/js/site.js` to a form backend that accepts file uploads (e.g. Formspree paid plan, Web3Forms Pro, or FormSubmit) and the request, including up to 5 yard photos, is sent directly.
 5. **Google reviews.** `src/data/reviews.json` holds the live Google rating (4.9 from 73 reviews, checked 23 Dec 2026), the owner's Business Profile link and a direct "leave a review" link. Update the numbers now and then. Paste reviews word for word into `reviews` and the rating panel switches to review cards automatically.
@@ -27,7 +27,7 @@ cd docs && python3 -m http.server 8765   # preview at http://localhost:8765
 
 - Service pages: `src/data/services.mjs` (one entry per page) rendered by `src/templates/service.mjs`.
 - Blog posts: `src/data/posts.json`, ported from the old WordPress blog, rendered by `src/templates/blog.mjs`.
-- Gallery categories come from `cat` in `images.json`: patios, turf, walls, builds (complete landscaping), lighting, lawns (sod & planting), commercial.
+- Gallery categories come from `cat` in `images.json`: patios, decks (decks & fences), turf, walls, builds (complete landscaping), lighting, lawns (sod & planting), commercial.
 
 ## Photo credits
 

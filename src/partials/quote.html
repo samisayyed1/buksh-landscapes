@@ -25,6 +25,7 @@
           <p class="q-hint">Pick everything that applies. You can change your mind at the visit.</p>
           <div class="chips">
             <label class="chip"><input type="checkbox" name="services" value="Paver patio"><span>Paver patio</span></label>
+            <label class="chip"><input type="checkbox" name="services" value="Deck or fence"><span>Deck / fence</span></label>
             <label class="chip"><input type="checkbox" name="services" value="Artificial turf"><span>Artificial turf</span></label>
             <label class="chip"><input type="checkbox" name="services" value="Putting green"><span>Putting green</span></label>
             <label class="chip"><input type="checkbox" name="services" value="Sod"><span>Sod</span></label>
@@ -46,8 +47,9 @@
         <fieldset class="q-panel">
           <legend>Tell us about the property</legend>
           <p class="q-hint">This helps us bring the right people and samples to the visit.</p>
-          <div class="q-group">
-            <span class="q-label">Property</span>
+          <div class="q-group" role="radiogroup" aria-labelledby="q-property-l" data-req-group="property">
+            <span class="q-label" id="q-property-l">Property</span>
+            <p class="q-gerr" role="alert" hidden>Pick the type of property.</p>
             <div class="chips">
               <label class="chip"><input type="radio" name="property" value="New build home"><span>New build home</span></label>
               <label class="chip"><input type="radio" name="property" value="Existing home"><span>Existing home</span></label>
@@ -55,8 +57,9 @@
               <label class="chip"><input type="radio" name="property" value="Commercial"><span>Commercial</span></label>
             </div>
           </div>
-          <div class="q-group">
-            <span class="q-label">When would you like it done?</span>
+          <div class="q-group" role="radiogroup" aria-labelledby="q-timeline-l" data-req-group="timeline">
+            <span class="q-label" id="q-timeline-l">When would you like it done?</span>
+            <p class="q-gerr" role="alert" hidden>Pick a rough timeline.</p>
             <div class="chips">
               <label class="chip"><input type="radio" name="timeline" value="As soon as possible"><span>As soon as possible</span></label>
               <label class="chip"><input type="radio" name="timeline" value="This spring"><span>This spring</span></label>
@@ -64,8 +67,9 @@
               <label class="chip"><input type="radio" name="timeline" value="Just planning"><span>Just planning</span></label>
             </div>
           </div>
-          <div class="q-group">
-            <span class="q-label">Rough budget <small>(optional)</small></span>
+          <div class="q-group" role="radiogroup" aria-labelledby="q-budget-l" data-req-group="budget">
+            <span class="q-label" id="q-budget-l">Rough budget</span>
+            <p class="q-gerr" role="alert" hidden>Pick a range, or &ldquo;Not sure yet&rdquo;.</p>
             <div class="chips">
               <label class="chip"><input type="radio" name="budget" value="Under $5k"><span>Under $5k</span></label>
               <label class="chip"><input type="radio" name="budget" value="$5k–$15k"><span>$5k–$15k</span></label>
@@ -80,11 +84,11 @@
           <legend>Where should we reach you?</legend>
           <p class="q-hint">We'll call to book a time that suits you.</p>
           <div class="fields">
-            <div class="field"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" data-req aria-describedby="q-name-err"><p class="err" id="q-name-err">Enter your name.</p></div>
-            <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-req aria-describedby="q-phone-err"><p class="err" id="q-phone-err">Enter a 10-digit phone number.</p></div>
-            <div class="field"><label for="q-email">Email <small style="font-weight:400;color:var(--granite)">(optional)</small></label><input id="q-email" name="email" type="email" autocomplete="email" data-email aria-describedby="q-email-err"><p class="err" id="q-email-err">Check the email address.</p></div>
-            <div class="field"><label for="q-addr">Address or neighbourhood</label><input id="q-addr" name="address" autocomplete="street-address"></div>
-            <div class="field full"><label for="q-notes">Describe your project <small style="font-weight:400;color:var(--granite)">(optional)</small></label><textarea id="q-notes" name="notes" maxlength="1500" placeholder="Yard size, what's there now, what you'd like, ideas you've saved…"></textarea></div>
+            <div class="field"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" data-req aria-required="true" aria-describedby="q-name-err"><p class="err" id="q-name-err">Enter your name.</p></div>
+            <div class="field"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" data-req aria-required="true" aria-describedby="q-phone-err"><p class="err" id="q-phone-err">Enter a 10-digit phone number.</p></div>
+            <div class="field"><label for="q-email">Email</label><input id="q-email" name="email" type="email" autocomplete="email" data-req aria-required="true" aria-describedby="q-email-err"><p class="err" id="q-email-err">Enter a valid email address.</p></div>
+            <div class="field"><label for="q-addr">Address or neighbourhood</label><input id="q-addr" name="address" autocomplete="street-address" data-req aria-required="true" aria-describedby="q-addr-err"><p class="err" id="q-addr-err">Enter your address or neighbourhood.</p></div>
+            <div class="field full"><label for="q-notes">Describe your project</label><textarea id="q-notes" name="notes" maxlength="1500" placeholder="Yard size, what's there now, what you'd like, ideas you've saved…" data-req aria-required="true" aria-describedby="q-notes-err"></textarea><p class="err" id="q-notes-err">Tell us a little about the project.</p></div>
             <div class="field full q-photos">
               <span class="q-label-s" id="q-photos-l">Photos of your yard <small style="font-weight:400;color:var(--granite)">(optional, up to 5)</small></span>
               <label class="q-drop" for="q-photos"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg><span><b>Add photos</b><small>Snap the yard from a few angles. It helps us plan the visit.</small></span></label>

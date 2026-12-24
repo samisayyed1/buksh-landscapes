@@ -1038,5 +1038,84 @@
   ],
   "cat": "none",
   "alt": "Drone view down a long acreage driveway lined with spruce trees at dusk"
+ },
+ "deck-lit-steps": {
+  "w": 2000,
+  "h": 1125,
+  "widths": [
+   640,
+   1280,
+   2000
+  ],
+  "cat": "decks",
+  "alt": "Composite deck at dusk with lit steps, black cable railing, privacy screens and a built-in planter box"
+ },
+ "deck-steps-front": {
+  "w": 2000,
+  "h": 1125,
+  "widths": [
+   640,
+   1280,
+   2000
+  ],
+  "cat": "decks",
+  "alt": "Wide composite deck steps with warm lights under every tread and black cable railing"
+ },
+ "fence-street": {
+  "w": 2000,
+  "h": 1430,
+  "widths": [
+   640,
+   1280,
+   2000
+  ],
+  "cat": "decks",
+  "alt": "Long wood privacy fence beside a tree-lined Edmonton sidewalk in the fall"
+ },
+ "fence-gate": {
+  "w": 1500,
+  "h": 1700,
+  "widths": [
+   640,
+   1100,
+   1500
+  ],
+  "cat": "decks",
+  "alt": "New wood privacy fence with a matching framed gate beside a house",
+  "focus": "top"
+ },
+ "gate-wood": {
+  "w": 1000,
+  "h": 1332,
+  "widths": [
+   480,
+   1000
+  ],
+  "cat": "decks",
+  "alt": "Framed wood side-yard gate with a black handle",
+  "focus": "top"
+ },
+ "pergola-corner": {
+  "w": 1460,
+  "h": 954,
+  "widths": [
+   640,
+   1100,
+   1460
+  ],
+  "cat": "decks",
+  "alt": "Corner pergola with slatted privacy walls and string lights over a round flagstone-style patio, from above",
+  "focus": "top"
+ },
+ "deck-yard-aerial": {
+  "w": 1700,
+  "h": 956,
+  "widths": [
+   640,
+   1280,
+   1700
+  ],
+  "cat": "decks",
+  "alt": "Backyard from above with a composite deck, lit steps, fence, lawn and stepping stones"
  }
 }

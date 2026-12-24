@@ -138,7 +138,7 @@ function filmCard(id, root, sizes) {
 }
 
 function galleryItems(root) {
-  const labels = { patios: "Patios &amp; paving", turf: "Artificial turf", walls: "Retaining walls", builds: "Complete landscaping", lighting: "Landscape lighting", lawns: "Sod &amp; planting", commercial: "Commercial &amp; snow" };
+  const labels = { patios: "Patios &amp; paving", decks: "Decks &amp; fences", turf: "Artificial turf", walls: "Retaining walls", builds: "Complete landscaping", lighting: "Landscape lighting", lawns: "Sod &amp; planting", commercial: "Commercial &amp; snow" };
   return Object.entries(images)
     .filter(([, m]) => m.cat !== "none")
     .map(([n, m]) => {
@@ -183,7 +183,7 @@ for (const { rel, meta, body } of pages) {
     year: String(new Date().getFullYear()),
     gallery: galleryItems(root),
     photoCount: String(Object.values(images).filter((m) => m.cat !== "none").length),
-    ...Object.fromEntries(["all", "patios", "turf", "walls", "builds", "lighting", "lawns", "commercial"].map((c) => [`gc_${c}`, String(Object.values(images).filter((m) => m.cat !== "none" && (c === "all" || m.cat === c)).length)])),
+    ...Object.fromEntries(["all", "patios", "decks", "turf", "walls", "builds", "lighting", "lawns", "commercial"].map((c) => [`gc_${c}`, String(Object.values(images).filter((m) => m.cat !== "none" && (c === "all" || m.cat === c)).length)])),
     preload: meta.hero
       ? (meta.heroMobile
           ? `<link rel="preload" as="image" media="(max-width: 699px)" imagesrcset="${images[meta.heroMobile].widths.map((w) => `${root}assets/img/${meta.heroMobile}-${w}.webp ${w}w`).join(", ")}" imagesizes="100vw" fetchpriority="high">\n<link rel="preload" as="image" media="(min-width: 700px)" imagesrcset="${images[meta.hero].widths.map((w) => `${root}assets/img/${meta.hero}-${w}.webp ${w}w`).join(", ")}" imagesizes="100vw" fetchpriority="high">`

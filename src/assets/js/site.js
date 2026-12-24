@@ -567,14 +567,23 @@
         err.hidden = any;
         return any;
       }
+      if (step === 1) {
+        let ok = true;
+        $$("[data-req-group]", form).forEach((g) => {
+          const any = !!$("input:checked", g);
+          $(".q-gerr", g).hidden = any;
+          if (!any && ok) { $("input", g).focus({ preventScroll: true }); g.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" }); ok = false; }
+        });
+        return ok;
+      }
       if (step === 2) {
         let ok = true;
-        $$("[data-req], [data-email]", form).forEach((inp) => {
+        $$("[data-req]", form).forEach((inp) => {
           const f = inp.closest(".field");
           const v = inp.value.trim();
-          let valid = inp.hasAttribute("data-req") ? v.length > 1 : true;
+          let valid = v.length > 1;
           if (inp.type === "tel") valid = v.replace(/\D/g, "").length >= 10;
-          if (inp.type === "email") valid = !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+          if (inp.type === "email") valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
           f.classList.toggle("invalid", !valid);
           if (valid) inp.removeAttribute("aria-invalid"); else inp.setAttribute("aria-invalid", "true");
           if (!valid && ok) { inp.focus(); ok = false; }
@@ -583,6 +592,12 @@
       }
       return true;
     };
+    // clear each error as soon as it's fixed
+    form.addEventListener("input", (e) => { const f = e.target.closest(".field.invalid"); if (f && e.target.value.trim().length > 1) { f.classList.remove("invalid"); e.target.removeAttribute("aria-invalid"); } });
+    form.addEventListener("change", (e) => {
+      const g = e.target.closest("[data-req-group]"); if (g) $(".q-gerr", g).hidden = true;
+      if (e.target.name === "services" && e.target.checked) $("[data-err-services]", form).hidden = true;
+    });
     back.addEventListener("click", () => go(step - 1, true));
     form.addEventListener("submit", async (e) => {
       e.preventDefault();

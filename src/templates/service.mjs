@@ -11,10 +11,10 @@ export function serviceMeta(s) {
 
 export function serviceBody(s, images, siteUrl) {
   const groupLabel = s.group === "commercial" ? "Commercial" : "Residential";
-  const photos = s.photos.slice(0, 5).map((n, i) => {
+  const photos = s.photos.slice(0, s.photoCount || 5).map((n, i) => {
     const m = images[n];
     const big = m.widths[m.widths.length - 1];
-    return `<li class="sv-ph${i === 0 ? " sv-ph-lead" : ""}"><button class="g-btn" type="button" data-full="{{root}}assets/img/${n}-${big}.webp" data-caption="${esc(m.alt)}" aria-label="Open photo: ${esc(m.alt)}">{{img name="${n}" sizes="${i === 0 ? "(min-width: 900px) 58vw, 100vw" : "(min-width: 900px) 30vw, 50vw"}"}}</button></li>`;
+    return `<li class="sv-ph${i === 0 ? " sv-ph-lead" : ""}"><button class="g-btn" type="button" data-full="{{root}}assets/img/${n}-${big}.webp" data-caption="${esc(m.alt)}" aria-label="Open photo: ${esc(m.alt)}">{{img name="${n}" sizes="${i === 0 ? "(min-width: 900px) 58vw, 100vw" : "(min-width: 900px) 30vw, 50vw"}"${m.focus === "top" ? ' class="ph-top"' : ""}}}</button></li>`;
   }).join("\n");
   const steps = s.steps.map(([h, p], i) => `<li class="sv-step"><span class="sv-step-n">${String(i + 1).padStart(2, "0")}</span><h3>${h}</h3><p>${p}</p></li>`).join("\n");
   const faqs = s.faqs.map(([q, a]) => `<details><summary>${q}<svg class="i"><use href="#i-plus"/></svg></summary><div class="ans"><p>${a}</p></div></details>`).join("\n");
@@ -40,7 +40,7 @@ export function serviceBody(s, images, siteUrl) {
 
   return `<script type="application/ld+json">${JSON.stringify(schema)}</script>
 <section class="page-hero sv-hero" data-p="exit">
-  <div class="ph-media">{{img name="${s.hero}" sizes="100vw" loading="eager" priority="1"}}</div>
+  <div class="ph-media"${s.heroMobilePos ? ` style="--op-m:${s.heroMobilePos}"` : ""}>{{img name="${s.hero}" sizes="100vw" loading="eager" priority="1"}}</div>
   <div class="wrap">
     <p class="crumbs"><a href="{{root}}">Home</a><span>/</span><a href="{{root}}services/">Services</a><span>/</span><span>${s.short}</span></p>
     <h1 class="h1 sv-h1">${s.h1}</h1>
@@ -72,7 +72,7 @@ export function serviceBody(s, images, siteUrl) {
       <div><span class="kicker">Our work</span><h2 class="h2" id="sv-work-h">${s.short} by Buksh</h2></div>
       <a class="link-arrow" href="{{root}}gallery/">See the full gallery <svg class="i"><use href="#i-arrow"/></svg></a>
     </div>
-    <ul class="sv-photos sv-n${Math.min(s.photos.length, 5)}">
+    <ul class="sv-photos sv-n${Math.min(s.photos.length, s.photoCount || 5)}">
 ${photos}
     </ul>
     ${s.film ? `<div class="sv-film">{{film ${s.film}}}</div>` : ""}
