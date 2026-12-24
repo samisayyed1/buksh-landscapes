@@ -277,7 +277,7 @@
    1600
   ],
   "cat": "turf",
-  "alt": "Curved turf, stamped concrete and rock beds along an iron fence"
+  "alt": "Windermere, Edmonton: curved artificial turf edged in stamped concrete, with rock beds and shrubs"
  },
  "turf-curve-fence-2": {
   "w": 2560,
@@ -425,7 +425,7 @@
    2560
   ],
   "cat": "walls",
-  "alt": "Concrete slab front steps in a black rock bed with boulders and a red-leaf shrub"
+  "alt": "McConachie, Edmonton: concrete front steps with boulders, dark rock beds and path lights"
  },
  "steps-armour": {
   "w": 1707,
@@ -745,7 +745,7 @@
  },
  "estate-lawn": {
   "cat": "builds",
-  "alt": "Estate home with a broad new lawn and curved mulch beds",
+  "alt": "River Stone project: wide front lawn with mulch beds, boulders and curved concrete edging",
   "w": 4032,
   "h": 3024,
   "widths": [

@@ -335,6 +335,13 @@ RewriteRule ^ https://bukshlandscapes.com%{REQUEST_URI} [R=301,L,NE]
 RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
 RewriteRule ^ %{REQUEST_SCHEME}://%1%{REQUEST_URI} [R=301,L,NE]
 
+# Old WordPress share links (?share=twitter&nb=1) that Google still visits -> the clean page
+RewriteCond %{QUERY_STRING} (^|&)share= [NC]
+RewriteRule ^(.*)$ https://bukshlandscapes.com%{REQUEST_URI} [R=301,L,NE,QSD]
+# Old gallery attachment pages, e.g. /gallery/slider-4-1260x945/
+RewriteCond %{THE_REQUEST} \\s/gallery/[^?\\s]
+RewriteRule ^gallery/.+$ /gallery/ [R=301,L]
+
 # Old WordPress URLs -> new pages (keeps Google rankings)
 ${rules.join("\n")}
 
