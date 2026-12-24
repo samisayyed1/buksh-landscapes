@@ -47,3 +47,10 @@ Scroll-linked 3D (depth-zoom hero, pinned exploded patio cross-section, curved p
 - `{{> films}}` is the homepage section, `{{film <id>}}` is a single card, `{{filmCards}}` is all three. A service page gets a card by adding `film: "<id>"` in `src/data/services.mjs`.
 - All films are silent. The originals carry music we have no licence record for.
 - Shots showing a client's house number, licence plate, street sign or a neighbour were cropped or cut. Keep it that way when adding footage.
+
+## Quote form
+
+- `server/form.php` emails each request (with up to 5 photos) to info@bukshlandscapes.com. It is not part of `docs/`: it sits beside `index.html` in the Buksh folder on HostGator, so keep it when re-uploading the site there.
+- The page posts to `/form.php` on bukshlandscapes.com and to the hosting account's temporary address from anywhere else. Allowed sites are listed in `ORIGINS`.
+- Email for the domain is hosted by Google, so cPanel > Email Routing for bukshlandscapes.com must be "Remote Mail Exchanger". On "Local", requests bounce on the server.
+- If sending fails the visitor sees the phone number, a button that opens their email app with the request filled in, and a copy button.

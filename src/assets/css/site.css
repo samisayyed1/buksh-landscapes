@@ -1239,3 +1239,5 @@ html:not(.js) .spec li { opacity: 1; }
 @media (max-width: 899px) { .film-card .film-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; top: 40%; } }
 a[href^="tel:"] { white-space: nowrap; }
 .q-meta { margin-bottom: 10px; }
+.q-done .btn[hidden], .q-done .q-back[hidden] { display: none; }
+.q-done.is-unsent .tick { display: none; }
