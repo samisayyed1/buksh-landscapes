@@ -1,9 +1,10 @@
 /* Buksh Landscapes — site.js (no dependencies) */
 (() => {
   "use strict";
-  // Set to a form backend URL (e.g. https://formsubmit.co/ajax/you@domain.com) to POST quotes.
-  // Empty = open the visitor's email app with the request filled in.
-  const FORM_ENDPOINT = "";
+  // Quote requests go to server/form.php on the HostGator account, which emails them to EMAIL.
+  // Other hosts (the GitHub preview) post to the live domain.
+  // If sending fails, the form falls back to the visitor's own email app, so a request is never lost.
+  const FORM_ENDPOINT = /(^|\.)bukshlandscapes\.com$/.test(location.hostname) ? "/form.php" : "https://bukshlandscapes.com/form.php";
   const PHONE = "780-940-8283";
   const EMAIL = "info@bukshlandscapes.com";
 
@@ -560,6 +561,17 @@
       [...photoIn.files].forEach((f) => { if (f.type.startsWith("image/") && f.size < 10e6 && photos.length < 5) photos.push(f); });
       photoIn.value = ""; drawThumbs();
     });
+    // phone photos are 3-8 MB each: scale to 1800px JPEG so they upload fast and fit in an email
+    const shrink = async (f) => {
+      try {
+        const bmp = await createImageBitmap(f, { imageOrientation: "from-image" });
+        const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height)), c = document.createElement("canvas");
+        c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+        c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+        const b = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.82));
+        return b && b.size < f.size ? b : f;
+      } catch { return f; }
+    };
     const validate = () => {
       if (step === 0) {
         const any = $$(`input[name="services"]:checked`, form).length > 0;
@@ -612,28 +624,38 @@
         property: fd.get("property") || "", timeline: fd.get("timeline") || "", budget: fd.get("budget") || "Not sure",
         name: fd.get("name"), phone: fd.get("phone"), email: fd.get("email") || "", address: fd.get("address") || "", notes: fd.get("notes") || "",
       };
-      const body = `New quote request from the website\n\nServices: ${data.services}\nProperty: ${data.property}\nTimeline: ${data.timeline}\nBudget: ${data.budget}\n\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nAddress / neighbourhood: ${data.address}\n\nProject description:\n${data.notes}${photos.length ? `\n\nYard photos: ${photos.length} (attached)` : ""}`;
+      const body = `New quote request from the website\n\nServices: ${data.services}\nProperty: ${data.property}\nTimeline: ${data.timeline}\nBudget: ${data.budget}\n\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nAddress / neighbourhood: ${data.address}\n\nProject description:\n${data.notes}${photos.length ? `\n\nYard photos: ${photos.length}` : ""}`;
       next.disabled = true;
-      const summary = $("[data-q-summary]", done), copyBtn = $("[data-q-copy]", done);
-      if (FORM_ENDPOINT) {
-        try {
-          const out = new FormData();
-          Object.entries({ ...data, _subject: `Quote request: ${data.name}` }).forEach(([k, v]) => out.append(k, v));
-          photos.forEach((f, i) => out.append(`photo_${i + 1}`, f, f.name));
-          const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: out });
-          if (!res.ok) throw new Error(res.status);
-          doneMsg.textContent = `Thanks ${data.name.split(" ")[0]}. Your request is in. We'll call you at ${data.phone} to set up a site visit.`;
-        } catch (err) {
-          next.disabled = false;
-          alert(`Your request didn't send. Please call us at ${PHONE}.`);
-          return;
-        }
+      const summary = $("[data-q-summary]", done), copyBtn = $("[data-q-copy]", done), mailBtn = $("[data-q-mail]", done);
+      const first = data.name.trim().split(" ")[0], title = $("h3", done);
+      const label = next.innerHTML;
+      next.textContent = "Sending…";
+      let sent = false;
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45000);
+      try {
+        const out = new FormData();
+        Object.entries(data).forEach(([k, v]) => out.append(k, v));
+        (await Promise.all(photos.map(shrink))).forEach((f, i) => out.append(`photo_${i + 1}`, f, `photo-${i + 1}.jpg`));
+        const res = await fetch(FORM_ENDPOINT, { method: "POST", headers: { Accept: "application/json" }, body: out, signal: ctl.signal });
+        sent = res.ok && (await res.json()).ok === true;
+      } catch (err) { /* offline, blocked or timed out: use the email fallback below */ }
+      clearTimeout(timer);
+      next.innerHTML = label;
+      if (sent) {
+        title.textContent = "Request sent";
+        doneMsg.textContent = `Thanks ${first}. We have your request and we'll call you at ${data.phone} to set up a site visit.`;
+        summary.hidden = true; copyBtn.hidden = true; editBtn.hidden = true;
+        photos = []; drawThumbs(); form.reset(); go(0);
       } else {
-        location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Quote request: " + data.name)}&body=${encodeURIComponent(body)}`;
-        doneMsg.textContent = `Thanks ${data.name.split(" ")[0]}. Your email app should now be open with your request filled in: ${photos.length ? `attach your ${photos.length} yard photo${photos.length > 1 ? "s" : ""}, then ` : ""}press send and we'll call you at ${data.phone}. If no email app opened, copy your request below and send it to ${EMAIL}, or call ${PHONE}.`;
+        title.textContent = "One more step";
+        doneMsg.textContent = `Sorry ${first}, we couldn't send that from here. Call ${PHONE}, or email the request below to ${EMAIL}${photos.length ? " with your photos attached" : ""}.`;
         summary.textContent = `To: ${EMAIL}\n\n${body}`; summary.hidden = false;
+        mailBtn.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Quote request: " + data.name)}&body=${encodeURIComponent(body)}`;
+        copyBtn.textContent = "Copy my request";
         if (navigator.clipboard) { copyBtn.hidden = false; copyBtn.onclick = () => navigator.clipboard.writeText(body).then(() => (copyBtn.textContent = "Copied")); }
+        editBtn.hidden = false;
       }
+      mailBtn.hidden = sent; done.classList.toggle("is-unsent", !sent);
       form.hidden = true; done.hidden = false; done.focus();
       next.disabled = false;
     });

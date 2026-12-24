@@ -1266,3 +1266,7 @@ a[href^="tel:"] { white-space: nowrap; }
   .site-header .hdr-quote { padding: 0 .9em; font-size: .88rem; }
 }
 @media (max-width: 349px) { .hdr-phone { display: none; } }
+.q-done .btn[hidden], .q-done .q-back[hidden] { display: none; }
+.q-done.is-unsent .tick { display: none; }
+.q-done.is-unsent { padding: 32px clamp(18px, 5vw, 32px); }
+.q-done.is-unsent pre, .q-done.is-unsent [data-q-summary] { border-radius: 14px; }
