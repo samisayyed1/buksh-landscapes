@@ -6,7 +6,7 @@ const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
 const areaList = AREAS.map((a) => `<li>${a}</li>`).join("");
 
 export function serviceMeta(s) {
-  return { title: s.title, description: s.description, nav: s.group === "commercial" ? "commercial" : "services", hero: s.hero };
+  return { title: s.title, description: s.description, nav: s.group === "commercial" ? "commercial" : "services", hero: s.hero, heroMobile: s.heroPhone };
 }
 
 export function serviceBody(s, images, siteUrl) {
@@ -39,8 +39,8 @@ export function serviceBody(s, images, siteUrl) {
   };
 
   return `<script type="application/ld+json">${JSON.stringify(schema)}</script>
-<section class="page-hero sv-hero" data-p="exit">
-  <div class="ph-media"${s.heroMobilePos ? ` style="--op-m:${s.heroMobilePos}"` : ""}>{{img name="${s.hero}" sizes="100vw" loading="eager" priority="1"}}</div>
+<section class="page-hero sv-hero${s.heroPhone ? " sv-hero-photo" : ""}" data-p="exit">
+  <div class="ph-media"${s.heroMobilePos ? ` style="--op-m:${s.heroMobilePos}"` : ""}>${s.heroPhone ? `<picture><source media="(max-width: 699px)" srcset="{{srcset ${s.heroPhone}}}" sizes="100vw" width="${images[s.heroPhone].w}" height="${images[s.heroPhone].h}">` : ""}{{img name="${s.hero}" sizes="100vw" loading="eager" priority="1"}}${s.heroPhone ? "</picture>" : ""}</div>
   <div class="wrap">
     <p class="crumbs"><a href="{{root}}">Home</a><span>/</span><a href="{{root}}services/">Services</a><span>/</span><span>${s.short}</span></p>
     <h1 class="h1 sv-h1">${s.h1}</h1>

@@ -424,8 +424,8 @@
    1920,
    2560
   ],
-  "cat": "lighting",
-  "alt": "Front steps with path lights and a red-leaf shrub"
+  "cat": "walls",
+  "alt": "Concrete slab front steps in a black rock bed with boulders and a red-leaf shrub"
  },
  "steps-armour": {
   "w": 1707,
@@ -722,10 +722,12 @@
   "alt": "Snow piled high by two skid steers"
  },
  "skidsteer-fleet": {
-  "w": 630,
-  "h": 484,
+  "w": 1260,
+  "h": 998,
   "widths": [
-   480
+   480,
+   960,
+   1260
   ],
   "cat": "commercial",
   "alt": "Wheeled and tracked Bobcats with snow attachments"
@@ -790,11 +792,13 @@
   "alt": "New sod front lawn at a dark-sided home"
  },
  "turf-curve-fence-2-portrait": {
-  "w": 900,
-  "h": 1200,
+  "w": 1620,
+  "h": 1690,
   "widths": [
    640,
-   900
+   960,
+   1280,
+   1620
   ],
   "cat": "none",
   "alt": "Turf lawn and curved concrete path with new cedars"
@@ -841,7 +845,7 @@
  },
  "yard-night-aerial-portrait": {
   "w": 1620,
-  "h": 2160,
+  "h": 1720,
   "widths": [
    640,
    960,
@@ -865,18 +869,6 @@
   "cat": "patios",
   "alt": "Composite deck with wide steps down to a large slab paver patio, new sod and a cedar privacy fence"
  },
- "deck-patio-new-portrait": {
-  "w": 1620,
-  "h": 2160,
-  "widths": [
-   640,
-   960,
-   1280,
-   1620
-  ],
-  "cat": "none",
-  "alt": "Composite deck with wide steps down to a large slab paver patio, new sod and a cedar privacy fence"
- },
  "front-bed-arbour": {
   "w": 3840,
   "h": 2160,
@@ -889,18 +881,6 @@
    3840
   ],
   "cat": "lawns",
-  "alt": "Front planting bed with black rock, boulder and shrubs beside a timber arbour and cedar fence"
- },
- "front-bed-arbour-portrait": {
-  "w": 1620,
-  "h": 2160,
-  "widths": [
-   640,
-   960,
-   1280,
-   1620
-  ],
-  "cat": "none",
   "alt": "Front planting bed with black rock, boulder and shrubs beside a timber arbour and cedar fence"
  },
  "driveway-trees-lit": {
@@ -1117,5 +1097,171 @@
   ],
   "cat": "decks",
   "alt": "Backyard from above with a composite deck, lit steps, fence, lawn and stepping stones"
+ },
+ "night-lighting-portrait": {
+  "w": 1440,
+  "h": 1200,
+  "widths": [
+   640,
+   960,
+   1440
+  ],
+  "cat": "none",
+  "alt": "Landscape and soffit lighting at night along a row of spruce trees"
+ },
+ "aerial-modern-build-portrait": {
+  "w": 1620,
+  "h": 1682,
+  "widths": [
+   640,
+   960,
+   1280,
+   1620
+  ],
+  "cat": "none",
+  "alt": "Aerial view of a modern Edmonton home with geometric concrete, turf and planting beds"
+ },
+ "deck-lit-steps-portrait": {
+  "w": 1620,
+  "h": 1720,
+  "widths": [
+   640,
+   960,
+   1280,
+   1620
+  ],
+  "cat": "none",
+  "alt": "Composite deck at dusk with lit steps and black cable railing"
+ },
+ "gate-aluminum": {
+  "w": 2000,
+  "h": 1494,
+  "widths": [
+   640,
+   1280,
+   2000
+  ],
+  "cat": "decks",
+  "alt": "Black aluminum driveway gate between new wood fence panels, with a concrete and paver drive"
+ },
+ "firepit-adirondack": {
+  "w": 1732,
+  "h": 1152,
+  "widths": [
+   480,
+   960,
+   1732
+  ],
+  "cat": "patios",
+  "alt": "Round fire pit with wood chairs and a natural boulder wall behind a stone home"
+ },
+ "flagstone-walk-fence": {
+  "w": 1260,
+  "h": 946,
+  "widths": [
+   480,
+   960,
+   1260
+  ],
+  "cat": "patios",
+  "alt": "Curved flagstone walkway beside a lawn, rock bed and long wood fence"
+ },
+ "lawn-striped-aerial": {
+  "w": 1193,
+  "h": 672,
+  "widths": [
+   480,
+   960,
+   1193
+  ],
+  "cat": "lawns",
+  "alt": "Large acreage lawn mowed in stripes and lined with spruce trees, from above"
+ },
+ "skidsteer-commercial": {
+  "w": 1260,
+  "h": 946,
+  "widths": [
+   480,
+   960,
+   1260
+  ],
+  "cat": "commercial",
+  "alt": "Skid steer grading around a commercial building under construction"
+ },
+ "putting-green-night": {
+  "w": 2000,
+  "h": 2240,
+  "widths": [
+   640,
+   1280,
+   2000
+  ],
+  "cat": "lighting",
+  "alt": "Backyard putting green lit at night, with trees uplit in red and blue along a cedar fence"
+ },
+ "commercial-lawn": {
+  "w": 1260,
+  "h": 790,
+  "widths": [
+   480,
+   960,
+   1260
+  ],
+  "cat": "commercial",
+  "alt": "Maintained lawn, tall grasses and trees beside a gas station"
+ },
+ "snow-lot-dawn": {
+  "w": 1260,
+  "h": 946,
+  "widths": [
+   480,
+   960,
+   1260
+  ],
+  "cat": "commercial",
+  "alt": "Skid steer clearing a large commercial parking lot in winter"
+ },
+ "front-rock-beds": {
+  "w": 1205,
+  "h": 908,
+  "widths": [
+   480,
+   960,
+   1205
+  ],
+  "cat": "builds",
+  "alt": "Front yard in black rock and gravel with boulders and shrubs at a modern home"
+ },
+ "stone-home-beds": {
+  "w": 1440,
+  "h": 1176,
+  "widths": [
+   480,
+   960,
+   1440
+  ],
+  "cat": "lawns",
+  "alt": "Mulched front beds with shrubs, flat rock and a curved concrete edge beside a new lawn"
+ },
+ "commercial-sod": {
+  "w": 1105,
+  "h": 830,
+  "widths": [
+   480,
+   1105
+  ],
+  "cat": "commercial",
+  "alt": "Wide boulevard of new sod along a commercial parking lot"
+ },
+ "skidsteer-rock": {
+  "w": 1260,
+  "h": 946,
+  "widths": [
+   480,
+   960,
+   1260
+  ],
+  "cat": "commercial",
+  "alt": "Skid steer loading river rock into a wheelbarrow on a residential job"
  }
 }

@@ -989,6 +989,16 @@ html:not(.js) .spec li { opacity: 1; }
 /* dedicated service pages */
 .sv-hero .wrap { padding-top: clamp(150px, 24vw, 300px); }
 @media (max-width: 699px) { .sv-hero .ph-media img { object-position: var(--op-m, 50% 50%); } }
+/* phone hero that keeps the whole photo in view: photo on top, text underneath */
+.sv-hero-photo::before { background: linear-gradient(0deg, rgba(8, 25, 20, .7) 0%, rgba(8, 25, 20, 0) 26%), linear-gradient(90deg, rgba(8, 25, 20, .7) 0%, rgba(8, 25, 20, .42) 42%, rgba(8, 25, 20, 0) 66%); }
+@media (max-width: 699px) {
+  .sv-hero-photo .ph-media { inset: 0 0 auto; aspect-ratio: 1440 / 1200; overflow: hidden; }
+  .sv-hero-photo .ph-media picture { display: block; width: 100%; height: 100%; }
+  .sv-hero-photo .ph-media img { transform: none; }
+  .sv-hero-photo .ph-media::after { content: ""; position: absolute; inset: auto 0 0; height: 26%; background: linear-gradient(0deg, var(--spruce-900), rgba(11, 33, 27, 0)); }
+  .sv-hero-photo::before { background: none; }
+  .sv-hero-photo .wrap { padding-top: 80vw; }
+}
 .sv-h1 { max-width: 15ch; font-size: clamp(2.3rem, 5.6vw, 4.6rem); }
 .page-hero .hero-note { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; color: #d5e0da; font-size: .92rem; }
 .page-hero .hero-note span { display: inline-flex; align-items: center; gap: 6px; }
@@ -1246,3 +1256,11 @@ html:not(.js) .spec li { opacity: 1; }
 @media (max-width: 899px) { .film-card .film-play { width: 56px; height: 56px; margin: -28px 0 0 -28px; top: 40%; } }
 a[href^="tel:"] { white-space: nowrap; }
 .q-meta { margin-bottom: 10px; }
+
+/* narrow phones: keep the menu button fully on screen */
+@media (max-width: 389px) {
+  .brand img { width: 84px; }
+  .hdr-phone { padding: 8px 6px; }
+  .site-header .hdr-quote { padding: 0 .9em; font-size: .88rem; }
+}
+@media (max-width: 349px) { .hdr-phone { display: none; } }
