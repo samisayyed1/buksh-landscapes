@@ -6,6 +6,8 @@ import { createHash } from "node:crypto";
 import { services } from "./src/data/services.mjs";
 import { serviceMeta, serviceBody } from "./src/templates/service.mjs";
 import { postPage, blogIndex } from "./src/templates/blog.mjs";
+import { areaPage, areaHub } from "./src/templates/area.mjs";
+import { areas, areaPages } from "./src/data/areas.mjs";
 
 const SITE = {
   // Tracking from the current bukshlandscapes.com (Google Analytics 4 via Tag Manager + Search Console).
@@ -13,6 +15,8 @@ const SITE = {
   gtm: "GTM-MNJZSM84",
   ga4: "G-EZW6T2ZCXV",
   gsc: "3OSe7jrJxmfzRvzdSbmrrGomz0pnyFAuPF5JiS1wJKw",
+  // IndexNow (Bing, Copilot and others): public by design, proves we own the site when we announce changes.
+  indexNow: "6f11f7b90f9613ab584aeb59cb2bf247",
   name: "Buksh Landscapes",
   url: (process.env.SITE_URL || "https://samisayyed1.github.io/buksh-landscapes/").replace(/\/?$/, "/"),
   // Keep false while this lives on a preview domain so it never competes with bukshlandscapes.com in search.
@@ -101,7 +105,8 @@ function serviceCards(group, root) {
 }
 function navServices(root) {
   const col = (g) => services.filter((s) => s.group === g).map((s) => `<li><a href="${root}services/${s.slug}/">${s.name}</a></li>`).join("");
-  return { navRes: col("residential"), navCom: col("commercial") };
+  const navAreas = `<li><a href="${root}service-areas/">All areas &amp; local rules</a></li>` + areaPages.map((a) => `<li><a href="${root}service-areas/${a.slug}/">${a.name}</a></li>`).join("");
+  return { navRes: col("residential"), navCom: col("commercial"), navAreas };
 }
 
 /* Drone films: the homepage stage (short looping clips) and single cards that open the full film. */
@@ -163,8 +168,56 @@ const pages = [
   ...services.map((s) => ({ rel: `services/${s.slug}/index.html`, meta: serviceMeta(s), body: serviceBody(s, images, SITE.url) })),
   ...POSTS.map((p) => postPage(p, SITE.url)),
   blogIndex(POSTS),
+  areaHub(SITE.url),
+  ...areaPages.map((a) => areaPage(a, SITE.url)),
 ];
 const sitemap = [];
+
+/* Structured data: one connected graph per page. The business always has the same @id, whichever page describes it. */
+const LIVE = "https://bukshlandscapes.com/";
+const BIZ = `${LIVE}#business`;
+const cities = areas.map((a) => ({ "@type": "City", name: a.name, containedInPlace: { "@type": "AdministrativeArea", name: "Alberta" } }));
+const business = {
+  "@type": ["LocalBusiness", "HomeAndConstructionBusiness"], "@id": BIZ,
+  name: "Buksh Landscapes Ltd", alternateName: "Buksh Landscapes", url: LIVE,
+  logo: `${SITE.url}assets/img/logo-360.png`, image: [`${SITE.url}assets/og-image.jpg`, `${SITE.url}assets/og/aerial-modern-build.jpg`, `${SITE.url}assets/og/deck-patio-close.jpg`],
+  telephone: "+1-780-940-8283", email: SITE.email, foundingDate: "2017",
+  description: "Family-owned Edmonton landscaping company: paver patios, decks and fences, artificial turf, grading, sod, retaining walls, lighting, commercial lawn maintenance and snow removal.",
+  address: { "@type": "PostalAddress", addressLocality: "Edmonton", addressRegion: "AB", postalCode: "T5Y 3Y3", addressCountry: "CA" },
+  areaServed: cities,
+  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "09:00", closes: "17:00" }],
+  contactPoint: { "@type": "ContactPoint", telephone: "+1-780-940-8283", email: SITE.email, contactType: "customer service", areaServed: "CA-AB", availableLanguage: "English" },
+  hasMap: reviews.profileUrl,
+  sameAs: ["https://www.instagram.com/bukshlandscapes/", "https://www.facebook.com/share/14XVCEtjzsB/", "https://www.bbb.org/ca/ab/edmonton/profile/landscape-contractors/buksh-landscapes-ltd-0017-225869", reviews.profileUrl],
+  knowsAbout: services.map((s) => s.name),
+  hasOfferCatalog: { "@type": "OfferCatalog", name: "Landscaping services", itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: `${SITE.url}services/${s.slug}/` } })) },
+};
+function pageGraph(pathUrl, meta, body, image, modified) {
+  const url = SITE.url + pathUrl;
+  const page = { "@type": pathUrl === "about-us/" ? "AboutPage" : pathUrl === "contact-us/" ? "ContactPage" : ["gallery/", "blog/", "services/", "service-areas/"].includes(pathUrl) ? "CollectionPage" : "WebPage",
+    "@id": `${url}#page`, url, name: meta.title, description: meta.description, inLanguage: "en-CA", isPartOf: { "@id": `${LIVE}#site` }, about: { "@id": BIZ }, primaryImageOfPage: { "@type": "ImageObject", url: image }, dateModified: modified };
+  const graph = [business, { "@type": "WebSite", "@id": `${LIVE}#site`, url: LIVE, name: "Buksh Landscapes", inLanguage: "en-CA", publisher: { "@id": BIZ } }, page];
+  if (pathUrl && !body.includes('"BreadcrumbList"')) {
+    const last = body.match(/<p class="crumbs">[\s\S]*?<span>([^<\/]+)<\/span><\/p>/)?.[1].replace(/&amp;/g, "&") || meta.title.split(" | ")[0];
+    const trail = [["Home", ""], ...(meta.crumbs || [[last]])];
+    graph.push({ "@type": "BreadcrumbList", itemListElement: trail.map(([name, to], i) => ({ "@type": "ListItem", position: i + 1, name, item: to === undefined ? url : SITE.url + to })) });
+  }
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+}
+
+/* Honest <lastmod>: a page's date only moves when its own words change (kept in src/data/lastmod.json). */
+const LASTMOD = join(SRC, "data", "lastmod.json");
+const seen = existsSync(LASTMOD) ? JSON.parse(readFileSync(LASTMOD, "utf8")) : {};
+const today = new Date().toLocaleDateString("en-CA");
+const dates = {};
+function lastmod(pathUrl, meta, html) {
+  const words = html.replace(/<(script|style|svg)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const hash = createHash("sha1").update(`${meta.title}|${meta.description}|${words}`).digest("hex").slice(0, 12);
+  const old = seen[pathUrl || "/"];
+  return (dates[pathUrl || "/"] = old?.hash === hash ? old : { hash, date: today }).date;
+}
+const og = (name) => (name && existsSync(join(SRC, "assets", "og", `${name}.jpg`)) ? `${SITE.url}assets/og/${name}.jpg` : `${SITE.url}assets/og-image.jpg`);
+
 for (const { rel, meta, body } of pages) {
   const depth = rel.split(/[\\/]/).length - 1;
   const root = meta.absRoot ? new URL(SITE.url).pathname : depth ? "../".repeat(depth) : "./";
@@ -173,10 +226,11 @@ for (const { rel, meta, body } of pages) {
     ...SITE,
     ...ASSET_V,
     root,
-    title: meta.title || SITE.name,
-    description: meta.description || "",
+    title: escH(meta.title || SITE.name).replace(/&amp;(amp;|#)/g, "&$1"),
+    description: escH(meta.description || "").replace(/&amp;(amp;|#)/g, "&$1"),
     canonical: SITE.url + pathUrl,
-    ogImage: SITE.url + "assets/og-image.jpg",
+    ogImage: pathUrl ? og(meta.hero) : SITE.url + "assets/og-image.jpg",
+    ogType: meta.ogType || "website",
     robots: SITE.indexable ? "index,follow" : "noindex,follow",
     bodyClass: meta.bodyClass || "",
     nav: meta.nav || "",
@@ -201,6 +255,9 @@ for (const { rel, meta, body } of pages) {
     trackingBody: SITE.indexable ? `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${SITE.gtm}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>` : "",
   };
   vars.content = render(body, vars, root);
+  if (!meta.description) { console.error(`! ${rel}: no description`); process.exitCode = 1; }
+  const modified = lastmod(pathUrl, meta, vars.content);
+  vars.graph = pageGraph(pathUrl, meta, body, vars.ogImage, modified);
   let html = render(layout, vars, root);
   html = html.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in vars ? vars[k] : m));
   // mark active nav
@@ -208,12 +265,49 @@ for (const { rel, meta, body } of pages) {
   const outFile = join(OUT, rel);
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, html);
-  if (!rel.startsWith("404")) sitemap.push(SITE.url + pathUrl);
+  if (!rel.startsWith("404")) {
+    // each photo once, at its largest size, on the page that shows it
+    const pics = [...new Set([...vars.content.matchAll(/<img\b[^>]*?\bsrcset="([^"]+)"[^>]*?\balt="[^"]/g)].map((m) => m[1].split(", ").pop().split(" ")[0].replace(/^(?:\.\.?\/)+/, SITE.url)))];
+    sitemap.push({ url: SITE.url + pathUrl, modified, pics });
+  }
   const left = html.match(/\{\{[^}]+\}\}/g);
   if (left) { console.error(`! ${rel}: unresolved tokens ${[...new Set(left)].join(" ")}`); process.exitCode = 1; }
 }
-writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}\n</urlset>\n`);
-writeFileSync(join(OUT, "robots.txt"), SITE.indexable ? `User-agent: *\nAllow: /\nSitemap: ${SITE.url}sitemap.xml\n` : `User-agent: *\nAllow: /\n`);
+writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${sitemap.sort((a, b) => a.url.localeCompare(b.url)).map((p) => `  <url><loc>${p.url}</loc><lastmod>${p.modified}</lastmod>${p.pics.map((i) => `<image:image><image:loc>${i}</image:loc></image:image>`).join("")}</url>`).join("\n")}
+</urlset>
+`);
+writeFileSync(LASTMOD, JSON.stringify(Object.fromEntries(Object.entries(dates).sort()), null, 1) + "\n");
+writeFileSync(join(OUT, "robots.txt"), SITE.indexable ? `# Everyone is welcome, including AI search assistants (ChatGPT, Claude, Perplexity, Copilot, Gemini).\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n` : `User-agent: *\nAllow: /\n`);
+if (SITE.indexable) writeFileSync(join(OUT, `${SITE.indexNow}.txt`), SITE.indexNow);
+// Plain-text summary for AI assistants that look for one. Google ignores it; it costs nothing.
+writeFileSync(join(OUT, "llms.txt"), `# Buksh Landscapes Ltd
+
+> Family-owned landscaping company in Edmonton, Alberta, in business since 2017. Residential landscape construction, commercial lawn maintenance and commercial snow removal. Free on-site estimates.
+
+- Phone: ${SITE.phoneDisplay} (9 am to 5 pm, 7 days a week)
+- Email: ${SITE.email}
+- Areas served: ${areas.map((a) => a.name).join(", ")} and surrounding communities
+- Warranty: 2 years on hardscape workmanship, 1 year on turf and plants
+- Google rating: ${reviews.rating} from ${reviews.count} reviews (${reviews.profileUrl})
+
+## Services
+${services.map((s) => `- [${s.name}](${SITE.url}services/${s.slug}/): ${s.description}`).join("\n")}
+
+## Service areas and local rules
+- [Lot grading, deck and fence rules compared by city](${SITE.url}service-areas/)
+${areaPages.map((a) => `- [${a.name}](${SITE.url}service-areas/${a.slug}/): ${a.description}`).join("\n")}
+
+## Guides
+${POSTS.map((p) => `- [${p.title}](${SITE.url}${p.slug}/): ${p.description}`).join("\n")}
+
+## More
+- [Contact and free estimate](${SITE.url}contact-us/)
+- [Project gallery](${SITE.url}gallery/)
+- [FAQ](${SITE.url}faq/)
+- [Watering guide](${SITE.url}watering-info/)
+`);
 // 301 redirects for old bukshlandscapes.com URLs that no longer exist as pages.
 // Netlify and Cloudflare Pages read this file; GitHub Pages ignores it (preview only).
 cpSync("redirects.txt", join(OUT, "_redirects"));
@@ -257,6 +351,7 @@ ${rules.join("\n")}
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
+  AddType font/woff2 .woff2
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 `);

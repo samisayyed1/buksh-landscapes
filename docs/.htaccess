@@ -51,5 +51,6 @@ RewriteRule ^services/commercial/$ /services/summer-maintenance/ [R=301,L,NE]
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/svg+xml "access plus 30 days"
+  AddType font/woff2 .woff2
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>

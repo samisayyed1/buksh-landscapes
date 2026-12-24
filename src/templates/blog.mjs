@@ -1,12 +1,14 @@
 // Blog index + post pages, ported from the old WordPress blog at the same URLs (/<slug>/ and /blog/).
+import { services } from "../data/services.mjs";
+const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const fmt = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" });
 
 export function postPage(p, siteUrl) {
-  const schema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, author: { "@type": "Organization", name: "Buksh Landscapes" }, publisher: { "@id": "https://bukshlandscapes.com/#business" }, mainEntityOfPage: `${siteUrl}${p.slug}/` };
+  const schema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.description, datePublished: p.date, image: `${siteUrl}assets/og/${p.image}.jpg`, inLanguage: "en-CA", wordCount: p.words, author: { "@id": "https://bukshlandscapes.com/#business" }, publisher: { "@id": "https://bukshlandscapes.com/#business" }, mainEntityOfPage: `${siteUrl}${p.slug}/` };
   return {
     rel: `${p.slug}/index.html`,
-    meta: { title: `${p.title} | Buksh Landscapes`, description: p.description, nav: "blog", hero: p.image },
+    meta: { ogType: "article", crumbs: [["Blog", "blog/"], [p.title]], title: p.seoTitle || p.title, description: p.description, nav: "blog", hero: p.image },
     body: `<script type="application/ld+json">${JSON.stringify(schema)}</script>
 <section class="page-hero page-hero-sm post-hero" data-p="exit">
   <div class="ph-media">{{img name="${p.image}" sizes="100vw" loading="eager" priority="1"}}</div>
@@ -19,6 +21,7 @@ export function postPage(p, siteUrl) {
 <article class="section prose-sec">
   <div class="wrap prose">
 ${p.html}
+    <p class="post-more"><b>Related services:</b> ${p.services.map((x) => `<a href="{{root}}services/${x}/">${bySlug[x].name}</a>`).join(", ")}</p>
     <aside class="post-cta">
       <h2>Planning a project in Edmonton?</h2>
       <p>Tell us what you're picturing. We'll come see the yard, measure it and give you a written estimate, free.</p>

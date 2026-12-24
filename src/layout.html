@@ -6,9 +6,11 @@
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 <meta name="robots" content="{{robots}}">
+<meta name="author" content="Buksh Landscapes Ltd">
 <link rel="canonical" href="{{canonical}}">
 <meta name="theme-color" content="#0B211B">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ogType}}">
+<meta property="og:locale" content="en_CA">
 <meta property="og:site_name" content="Buksh Landscapes">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
@@ -20,48 +22,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{root}}assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="{{root}}assets/icon-192.png">
 <link rel="apple-touch-icon" href="{{root}}assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="{{root}}assets/fonts/archivo.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{root}}assets/fonts/instrument-sans.woff2" crossorigin>
 {{preload}}
 {{tracking}}
 <link rel="stylesheet" href="{{root}}assets/css/site.css?v={{cssV}}">
 <script>document.documentElement.classList.add('js');try{var q=new URLSearchParams(location.search).get('palette');if(q!==null)sessionStorage.setItem('bk-palette',q);var pl=sessionStorage.getItem('bk-palette');if(pl)document.documentElement.dataset.palette=pl}catch(e){}</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
-  "@id": "https://bukshlandscapes.com/#business",
-  "name": "Buksh Landscapes Ltd",
-  "url": "https://bukshlandscapes.com/",
-  "logo": "{{url}}assets/img/logo-360.png",
-  "image": "{{ogImage}}",
-  "telephone": "+1-780-940-8283",
-  "email": "info@bukshlandscapes.com",
-  "foundingDate": "2017",
-  "description": "Family-owned Edmonton landscaping company: paver patios, decks and fences, artificial turf, grading, sod, retaining walls, lighting, commercial lawn maintenance and snow removal.",
-  "address": { "@type": "PostalAddress", "addressLocality": "Edmonton", "addressRegion": "AB", "postalCode": "T5Y 3Y3", "addressCountry": "CA" },
-  "areaServed": [{"@type":"City","name":"Edmonton"},{"@type":"AdministrativeArea","name":"Edmonton Metropolitan Region"}],
-  "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "09:00", "closes": "17:00" }],
-  "sameAs": ["https://www.instagram.com/bukshlandscapes/", "https://www.facebook.com/share/14XVCEtjzsB/", "https://www.bbb.org/ca/ab/edmonton/profile/landscape-contractors/buksh-landscapes-ltd-0017-225869"],
-  "hasOfferCatalog": { "@type": "OfferCatalog", "name": "Landscaping services", "itemListElement": [
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Paver patios"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Decks and fences"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Artificial turf and putting greens"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Rough and final grading"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Sod installation"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Retaining walls"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Fire pits"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Landscape lighting"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Water features"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Tree and shrub installation"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Decorative rock and mulch"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Commercial lawn maintenance"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Commercial snow removal"}},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"Skid steer services"}}
-  ]}
-}
-</script>
+<script type="application/ld+json">{{graph}}</script>
 </head>
 <body class="{{bodyClass}}">
 {{trackingBody}}
@@ -194,7 +161,11 @@
           <li><a href="tel:{{phone}}"><svg class="i"><use href="#i-phone"/></svg>{{phoneDisplay}}</a></li>
           <li><a href="mailto:{{email}}"><svg class="i"><use href="#i-mail"/></svg>{{email}}</a></li>
           <li><span><svg class="i"><use href="#i-clock"/></svg>Mon – Sun, 9 am – 5 pm</span></li>
-          <li><span><svg class="i"><use href="#i-pin"/></svg>Edmonton, St. Albert, Sherwood Park, Spruce Grove, Leduc, Fort Saskatchewan &amp; area</span></li>
+          <li><span><svg class="i"><use href="#i-pin"/></svg>Edmonton &amp; surrounding areas</span></li>
+        </ul>
+        <h2 class="ft-h" style="margin-top:28px">Service areas</h2>
+        <ul>
+          {{navAreas}}
         </ul>
       </div>
     </div>

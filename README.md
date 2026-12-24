@@ -54,3 +54,10 @@ Scroll-linked 3D (depth-zoom hero, pinned exploded patio cross-section, curved p
 - The page posts to `/form.php` on bukshlandscapes.com, and to the live domain from anywhere else. Allowed sites are listed in `ORIGINS`.
 - Email for the domain is hosted by Google, so cPanel > Email Routing for bukshlandscapes.com must be "Remote Mail Exchanger". On "Local", requests bounce on the server.
 - If sending fails the visitor sees the phone number, a button that opens their email app with the request filled in, and a copy button.
+
+## SEO
+
+- `src/data/areas.mjs` holds the service-area pages and the city rules table. The rules came from each municipality's website in December 2026. Re-check them every spring and update `CHECKED`.
+- `src/data/lastmod.json` is written by the build. A page's sitemap date moves only when its own text changes, so commit it with the change.
+- `src/assets/og/<hero>.jpg` (1200x630) is the share image for pages using that hero photo. Missing ones fall back to `og-image.jpg`.
+- After publishing, tell Bing and Copilot which pages changed through IndexNow. The key is `SITE.indexNow` in `build.mjs`, and the build writes the matching key file.

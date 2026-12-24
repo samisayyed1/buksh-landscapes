@@ -1,9 +1,13 @@
 // Renders one dedicated service page body (still run through build.mjs tokens: {{img}}, {{root}}, partials).
+import { readFileSync } from "node:fs";
 import { services, AREAS } from "../data/services.mjs";
+import { areaPages } from "../data/areas.mjs";
 
 const esc = (s) => String(s).replace(/&(?!amp;|#)/g, "&amp;").replace(/"/g, "&quot;");
 const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
-const areaList = AREAS.map((a) => `<li>${a}</li>`).join("");
+const areaList = `<li><a href="{{root}}service-areas/">Edmonton</a></li>` + areaPages.map((a) => `<li><a href="{{root}}service-areas/${a.slug}/">${a.name}</a></li>`).join("");
+const POSTS = JSON.parse(readFileSync(new URL("../data/posts.json", import.meta.url), "utf8"));
+const plain = (h) => h.replace(/<[^>]+>/g, "");
 
 export function serviceMeta(s) {
   return { title: s.title, description: s.description, nav: s.group === "commercial" ? "commercial" : "services", hero: s.hero, heroMobile: s.heroPhone };
@@ -23,18 +27,19 @@ export function serviceBody(s, images, siteUrl) {
     return `<a class="svc rise3d" data-tilt href="{{root}}services/${r.slug}/">{{img name="${r.photos[0]}" sizes="(min-width: 700px) 33vw, 100vw"}}<span class="svc-go"><svg class="i"><use href="#i-arrow"/></svg></span><span class="svc-body"><h3>${r.name}</h3><p>${r.card}</p></span></a>`;
   }).join("\n");
   const included = s.included.map((x) => `<li><svg class="i"><use href="#i-check"/></svg><span>${x}</span></li>`).join("");
+  const guides = POSTS.filter((p) => p.services.includes(s.slug)).slice(0, 3);
   const quoteHref = `{{root}}contact-us/?service=${encodeURIComponent(s.quote)}#quote`;
 
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "Service", name: s.name, serviceType: s.name, description: s.description, provider: { "@id": "https://bukshlandscapes.com/#business" }, areaServed: AREAS.map((a) => ({ "@type": "City", name: a })), url: `${siteUrl}services/${s.slug}/` },
+      { "@type": "Service", name: s.name, serviceType: s.name, description: s.description, image: `${siteUrl}assets/og/${s.hero}.jpg`, provider: { "@id": "https://bukshlandscapes.com/#business" }, areaServed: AREAS.map((a) => ({ "@type": "City", name: a })), url: `${siteUrl}services/${s.slug}/` },
       { "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
         { "@type": "ListItem", position: 2, name: "Services", item: `${siteUrl}services/` },
         { "@type": "ListItem", position: 3, name: s.name, item: `${siteUrl}services/${s.slug}/` },
       ] },
-      { "@type": "FAQPage", mainEntity: s.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+      { "@type": "FAQPage", mainEntity: s.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain(a) } })) },
     ],
   };
 
@@ -96,6 +101,7 @@ ${steps}
       <span class="kicker">${s.short} questions</span>
       <h2 class="h2" id="sv-faq-h" style="margin-top:16px">Straight answers.</h2>
       <p class="lede" style="margin-top:16px">Something we didn't cover? Call <a href="tel:{{phone}}">{{phoneDisplay}}</a>, 9 am to 5 pm, 7 days a week.</p>
+      ${guides.length ? `<div class="sv-guides"><b>Read more</b><ul>${guides.map((p) => `<li><a href="{{root}}${p.slug}/">${esc(p.title)}</a></li>`).join("")}</ul></div>` : ""}
     </div>
     <div>
 ${faqs}
