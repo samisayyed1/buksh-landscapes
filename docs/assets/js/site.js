@@ -87,8 +87,8 @@
   /* Phone hours (Edmonton time) */
   try {
     const h = +new Intl.DateTimeFormat("en-CA", { hour: "numeric", hour12: false, timeZone: "America/Edmonton" }).format(now);
-    const open = h >= 9 && h < 17;
-    $$("[data-hours-label]").forEach((el) => (el.textContent = open ? "Answered now · till 5 pm" : "Answered 9 am – 5 pm"));
+    const open = h >= 8 && h < 17;
+    $$("[data-hours-label]").forEach((el) => (el.textContent = open ? "Answered now · till 5 pm" : "Answered 8 am – 5 pm"));
   } catch (e) { /* keep default */ }
 
   /* ---------------- Header ---------------- */

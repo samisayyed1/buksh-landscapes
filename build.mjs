@@ -181,11 +181,11 @@ const business = {
   "@type": ["LocalBusiness", "HomeAndConstructionBusiness"], "@id": BIZ,
   name: "Buksh Landscapes Ltd", alternateName: "Buksh Landscapes", url: LIVE,
   logo: `${SITE.url}assets/img/logo-360.png`, image: [`${SITE.url}assets/og-image.jpg`, `${SITE.url}assets/og/aerial-modern-build.jpg`, `${SITE.url}assets/og/deck-patio-close.jpg`],
-  telephone: "+1-780-940-8283", email: SITE.email, foundingDate: "2017",
+  telephone: "+1-780-940-8283", email: SITE.email, foundingDate: "2018",
   description: "Family-owned Edmonton landscaping company: paver patios, decks and fences, artificial turf, grading, sod, retaining walls, lighting, commercial lawn maintenance and snow removal.",
   address: { "@type": "PostalAddress", addressLocality: "Edmonton", addressRegion: "AB", postalCode: "T5Y 3Y3", addressCountry: "CA" },
   areaServed: cities,
-  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "09:00", closes: "17:00" }],
+  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "08:00", closes: "17:00" }],
   contactPoint: { "@type": "ContactPoint", telephone: "+1-780-940-8283", email: SITE.email, contactType: "customer service", areaServed: "CA-AB", availableLanguage: "English" },
   hasMap: reviews.profileUrl,
   sameAs: ["https://www.instagram.com/bukshlandscapes/", "https://www.facebook.com/share/14XVCEtjzsB/", "https://www.bbb.org/ca/ab/edmonton/profile/landscape-contractors/buksh-landscapes-ltd-0017-225869", reviews.profileUrl],
@@ -284,9 +284,9 @@ if (SITE.indexable) writeFileSync(join(OUT, `${SITE.indexNow}.txt`), SITE.indexN
 // Plain-text summary for AI assistants that look for one. Google ignores it; it costs nothing.
 writeFileSync(join(OUT, "llms.txt"), `# Buksh Landscapes Ltd
 
-> Family-owned landscaping company in Edmonton, Alberta, in business since 2017. Residential landscape construction, commercial lawn maintenance and commercial snow removal. Free on-site estimates.
+> Family-owned landscaping company in Edmonton, Alberta, in business since 2018. Residential landscape construction, commercial lawn maintenance and commercial snow removal. Free on-site estimates.
 
-- Phone: ${SITE.phoneDisplay} (9 am to 5 pm, 7 days a week)
+- Phone: ${SITE.phoneDisplay} (8 am to 5 pm, 7 days a week)
 - Email: ${SITE.email}
 - Areas served: ${areas.map((a) => a.name).join(", ")} and surrounding communities
 - Warranty: 2 years on hardscape workmanship, 1 year on turf and plants

@@ -51,7 +51,7 @@ export function serviceBody(s, images, siteUrl) {
     <h1 class="h1 sv-h1">${s.h1}</h1>
     <p class="lede">${s.lede}</p>
     <div class="hero-actions"><a class="btn btn-gold btn-lg" href="${quoteHref}">Request a free estimate <svg class="i"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost-light btn-lg" href="tel:{{phone}}"><svg class="i"><use href="#i-phone"/></svg> {{phoneDisplay}}</a></div>
-    <p class="hero-note"><span><svg class="i"><use href="#i-check"/></svg>Free on-site estimates</span><span><svg class="i"><use href="#i-check"/></svg>Family owned since 2017</span><span><svg class="i"><use href="#i-check"/></svg>Open 7 days</span></p>
+    <p class="hero-note"><span><svg class="i"><use href="#i-check"/></svg>Free on-site estimates</span><span><svg class="i"><use href="#i-check"/></svg>Family owned since 2018</span><span><svg class="i"><use href="#i-check"/></svg>Open 7 days</span></p>
   </div>
 </section>
 
@@ -100,7 +100,7 @@ ${steps}
     <div class="faq-side">
       <span class="kicker">${s.short} questions</span>
       <h2 class="h2" id="sv-faq-h" style="margin-top:16px">Straight answers.</h2>
-      <p class="lede" style="margin-top:16px">Something we didn't cover? Call <a href="tel:{{phone}}">{{phoneDisplay}}</a>, 9 am to 5 pm, 7 days a week.</p>
+      <p class="lede" style="margin-top:16px">Something we didn't cover? Call <a href="tel:{{phone}}">{{phoneDisplay}}</a>, 8 am to 5 pm, 7 days a week.</p>
       ${guides.length ? `<div class="sv-guides"><b>Read more</b><ul>${guides.map((p) => `<li><a href="{{root}}${p.slug}/">${esc(p.title)}</a></li>`).join("")}</ul></div>` : ""}
     </div>
     <div>

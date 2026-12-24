@@ -66,7 +66,7 @@ ${cards}
     <div class="faq-side">
       <span class="kicker">${a.name} questions</span>
       <h2 class="h2" id="ar-faq-h" style="margin-top:16px">Before you dig.</h2>
-      <p class="lede" style="margin-top:16px">Not sure about your lot? Call <a href="tel:{{phone}}">{{phoneDisplay}}</a>, 9 am to 5 pm, 7 days a week.</p>
+      <p class="lede" style="margin-top:16px">Not sure about your lot? Call <a href="tel:{{phone}}">{{phoneDisplay}}</a>, 8 am to 5 pm, 7 days a week.</p>
     </div>
     <div>
 ${faqHtml(a.faqs)}
