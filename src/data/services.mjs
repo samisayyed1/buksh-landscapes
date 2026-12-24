@@ -444,7 +444,7 @@ export const services = [
     ],
     included: ["Scheduled mowing and trimming", "Lawn fertilizing and weed control", "Tree and shrub pruning", "Spring and fall cleanups", "Parking lot sweeping", "Bed maintenance"],
     bestFor: "Property managers, retail plazas, offices, condos and multi-unit sites.",
-    photos: ["lawn-striped-aerial", "commercial-sod", "commercial-lawn", "modern-estate-lawn", "estate-front"],
+    photos: ["lawn-striped-aerial", "commercial-sod", "commercial-lawn", "commercial-mowing"],
     steps: [
       ["Site walk", "We walk the property with you and list everything that needs regular care."],
       ["Schedule", "You get a set visit schedule and a clear seasonal price."],

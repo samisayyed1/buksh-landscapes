@@ -1263,5 +1263,17 @@
   ],
   "cat": "commercial",
   "alt": "Skid steer loading river rock into a wheelbarrow on a residential job"
+ },
+ "commercial-mowing": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   960,
+   1440,
+   1920
+  ],
+  "cat": "commercial",
+  "alt": "Crew member on a ride-on mower cutting a large grass field at an industrial site"
  }
 }

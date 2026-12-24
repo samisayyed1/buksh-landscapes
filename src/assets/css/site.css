@@ -1024,6 +1024,8 @@ html:not(.js) .spec li { opacity: 1; }
 .sv-ph-lead { grid-column: 1 / -1; }
 .sv-ph-lead img { aspect-ratio: 16/10; }
 .sv-photos img.ph-top { object-position: 50% 0; }
+.sv-n4 .sv-ph:last-child { grid-column: 1 / -1; }
+@media (max-width: 899px) { .sv-n4 .sv-ph:last-child img { aspect-ratio: 16/9; } }
 @media (min-width: 900px) {
   .sv-photos { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 14px; }
   .sv-photos img, .sv-ph-lead img { aspect-ratio: auto; }
