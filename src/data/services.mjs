@@ -91,7 +91,7 @@ export const services = [
     intro: [
       "Transform your outdoor living space with a custom-built deck designed to complement your home, lifestyle and budget. At Buksh Landscapes, we specialize in both pressure-treated wood and composite decking, offering a range of materials, finishes and design options. From simple, functional backyard decks to luxurious multi-level outdoor living spaces, we can incorporate custom stairs, railings, privacy screens and integrated lighting.",
       "We also design and build wood privacy fences, custom aluminum gates and pergolas that enhance the privacy, functionality and appearance of your property.",
-      "As a full-service landscaping company serving Edmonton and surrounding areas, we seamlessly integrate your deck and fence with patios, walkways and the rest of your landscape.",
+      "As a full-service landscaping company serving Edmonton and surrounding areas, we seamlessly integrate your deck and fence with patios, walkways, grading, planting and other landscape features. Our focus is on quality craftsmanship, durability and creating a cohesive outdoor space you can enjoy for years to come.",
     ],
     included: ["Pressure-treated wood and composite decks", "Custom stairs and railings", "Integrated deck and step lighting", "Privacy screens and planter boxes", "Wood privacy fences", "Custom aluminum and wood gates", "Pergolas and slatted feature walls"],
     bestFor: "New builds that need a deck and fence, tired decks due for replacement, and yards that need privacy.",
